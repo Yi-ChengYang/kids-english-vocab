@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script></head><body class="antialiased selection:bg-amber-200 selection:text-amber-950">
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>にこにこ English — 親子英文互動繪本（9大主題 288字 · 字母手寫）</title>
+  <meta name="description" content="溫馨日系繪本風親子英文單字互動網頁，收錄9大主題、每類32個單字（共288字），支援點圖發音、自動輪播、A–Z字母手寫筆順練習、拼字積木、聽音找圖、聲音翻翻樂、列印學習單與貼紙繪本。">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);"></script>
+  <style id="app-custom-css">
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Kosugi Maru", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background-color: #FDF9F0;
+      background-image: radial-gradient(#EAE0CC 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: #3A302A;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Large-text eye-care mode */
+    body.large-text {
+      font-size: 112%;
+    }
+    body.large-text #hero-word {
+      font-size: 3.6rem;
+    }
+    body.large-text .mini-word-card .word-label {
+      font-size: 1.25rem;
+    }
+
+    /* Storybook tactile chunky pills & cards */
+    .pill-white {
+      background: #FFFFFF;
+      border: 1.5px solid #EAE0CE;
+      box-shadow: 0 3px 0 #E6DAC6;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease, background-color 140ms ease;
+    }
+    .pill-white:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #E1D3BC;
+    }
+    .pill-white:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #E6DAC6;
+    }
+
+    .pill-pink {
+      background: #FF5D8F;
+      color: #FFFFFF;
+      border: 1.5px solid #F0487B;
+      box-shadow: 0 4px 0 #DC3B6B;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease;
+    }
+    .pill-pink:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #DC3B6B;
+    }
+    .pill-pink:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #DC3B6B;
+    }
+
+    .pill-orange {
+      background: #FF7B29;
+      color: #FFFFFF;
+      border: 1.5px solid #EE6A18;
+      box-shadow: 0 3px 0 #D9590D;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease;
+    }
+    .pill-orange:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D9590D;
+    }
+
+    .pill-green {
+      background: #20B87A;
+      color: #FFFFFF;
+      border: 1.5px solid #18A26A;
+      box-shadow: 0 4px 0 #138858;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease;
+    }
+    .pill-green:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #138858;
+    }
+    .pill-green:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #138858;
+    }
+
+    .pill-gold {
+      background: #FFB800;
+      color: #3A2A00;
+      border: 1.5px solid #EBA500;
+      box-shadow: 0 4px 0 #D49100;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease;
+    }
+    .pill-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #D49100;
+    }
+    .pill-gold:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #D49100;
+    }
+
+    .pill-blue {
+      background: #2E9BFF;
+      color: #FFFFFF;
+      border: 1.5px solid #1C8AF0;
+      box-shadow: 0 4px 0 #1472CA;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease;
+    }
+    .pill-blue:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #1472CA;
+    }
+    .pill-blue:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1472CA;
+    }
+
+    .pill-purple {
+      background: #8B5CF6;
+      color: #FFFFFF;
+      border: 1.5px solid #7C3AED;
+      box-shadow: 0 4px 0 #6D28D9;
+      transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 120ms ease;
+    }
+    .pill-purple:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6D28D9;
+    }
+
+    .storybook-card {
+      background: #FFFFFF;
+      border: 1.5px solid #EFE5D3;
+      box-shadow: 0 8px 26px -10px rgba(102, 78, 48, 0.14), 0 3px 0 #ECE1CD;
+    }
+
+    .illust-frame {
+      background: #FFFDF8;
+      border: 3px solid #EFE5D3;
+      box-shadow: 0 8px 0 #E8DEC8, 0 14px 24px -12px rgba(102, 78, 48, 0.18);
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .illust-frame:hover {
+      transform: scale(1.025);
+    }
+    .illust-frame:active {
+      transform: scale(0.97);
+    }
+
+    .mini-word-card {
+      background: #FFFFFF;
+      border: 1.5px solid #EFE5D3;
+      box-shadow: 0 3px 0 #EAE0CE;
+      transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .mini-word-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 0 #E5D9C3;
+    }
+    .mini-word-card.is-selected {
+      border-color: #FF7B29;
+      box-shadow: 0 0 0 3px rgba(255, 123, 41, 0.18), 0 4px 0 #F2A877;
+      background: #FFFDF9;
+    }
+
+    .syllable-tile {
+      background: #FFF7E8;
+      border: 1.5px solid #EFE0C4;
+      color: #4D3F35;
+      box-shadow: 0 2px 0 #E8D5B4;
+      transition: transform 110ms ease, background-color 110ms ease;
+    }
+    .syllable-tile:hover {
+      background: #FFEECA;
+      transform: translateY(-1px);
+    }
+    .syllable-tile:active {
+      transform: translateY(1px);
+    }
+
+    /* Handwriting canvas container */
+    #write-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.88); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(520deg); opacity: 0; }
+    }
+
+    .anim-bounce { animation: popBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-wiggle { animation: wiggle 0.36s ease-in-out; }
+
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 4px;
+      animation: confettiFall 1.8s linear forwards;
+    }
+    #toast-container {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      pointer-events: none;
+    }
+
+    /* Printable A4 Handwriting Worksheet */
+    #print-sheet { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; }
+      #app-shell, #confetti-layer, #toast-container { display: none !important; }
+      #print-sheet { display: block !important; color: #222; font-family: ui-rounded, sans-serif; }
+      .print-row {
+        page-break-inside: avoid;
+        border: 1.5px solid #DDD;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .print-guide {
+        flex: 1;
+        height: 44px;
+        position: relative;
+        border-top: 1px dashed #93C5FD;
+        border-bottom: 1.5px solid #94A3B8;
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+        padding: 0 8px;
+      }
+      .print-guide::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; top: 50%;
+        border-top: 1px dashed #FDA4AF;
+      }
+      .print-ghost {
+        font-size: 32px;
+        font-weight: 800;
+        color: #E2E8F0;
+        line-height: 1;
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+
+
+
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Printable Worksheet Container (Visible only when printing) -->
+  <div id="print-sheet" class="p-4"></div>
+
+  <div id="app-shell" class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- =========================================================
+         TOP HEADER (Bear Mascot + Title + Parent/Size/Accent/SFX/Star Pills)
+    ========================================================== -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Cute Smiling Bear Avatar SVG -->
+        <button id="btn-mascot" type="button" title="點我打招呼！" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#FFE28A] border-[3px] border-[#F4C547] shadow-sm flex items-center justify-center shrink-0 cursor-pointer hover:scale-105 transition">
+          <svg viewBox="0 0 64 64" class="w-11 h-11" aria-hidden="true">
+            <circle cx="19" cy="20" r="8" fill="#B57B4C"></circle>
+            <circle cx="19" cy="20" r="4.5" fill="#F6C6A5"></circle>
+            <circle cx="45" cy="20" r="8" fill="#B57B4C"></circle>
+            <circle cx="45" cy="20" r="4.5" fill="#F6C6A5"></circle>
+            <ellipse cx="32" cy="35" rx="19" ry="17" fill="#C98A55"></ellipse>
+            <ellipse cx="32" cy="40" rx="10" ry="8" fill="#FFF3E0"></ellipse>
+            <circle cx="24" cy="33" r="2.4" fill="#3A2A22"></circle>
+            <circle cx="40" cy="33" r="2.4" fill="#3A2A22"></circle>
+            <ellipse cx="19.5" cy="38" rx="3.2" ry="2" fill="#FF9EB5" opacity="0.8"></ellipse>
+            <ellipse cx="44.5" cy="38" rx="3.2" ry="2" fill="#FF9EB5" opacity="0.8"></ellipse>
+            <ellipse cx="32" cy="36.5" rx="3" ry="2.2" fill="#4A3228"></ellipse>
+            <path d="M28.5 40.5 Q32 44 35.5 40.5" fill="none" stroke="#4A3228" stroke-width="2.1" stroke-linecap="round"></path>
+            <path d="M32 18 Q36 10 42 13 Q38 19 32 18 Z" fill="#4DC98B"></path>
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-wide text-[#3A302A] leading-tight">
+            にこにこ <span class="font-extrabold">English</span>
+          </h1>
+          <p class="text-xs sm:text-[13px] font-bold text-[#8A7D70] mt-0.5">
+            3~8歲親子英文互動繪本 · 點一點 · 寫一寫 · 聽一聽 · 玩一玩
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-parent" type="button" class="pill-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-[#4D3F35] flex items-center gap-1.5 cursor-pointer">
+          <span>👨‍👩‍👧</span>
+          <span id="parent-label">家長陪伴中</span>
+        </button>
+
+        <button id="btn-large-text" type="button" title="切換大字護眼模式" class="pill-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-[#4D3F35] flex items-center gap-1 cursor-pointer">
+          <span>Aa</span>
+          <span id="large-text-label" class="hidden sm:inline">護眼字</span>
+        </button>
+
+        <button id="btn-accent" type="button" title="切換美式或英式發音" class="pill-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-[#4D3F35] flex items-center gap-1 cursor-pointer">
+          <span id="accent-flag">🇺🇸</span>
+          <span id="accent-text" class="hidden sm:inline">美式</span>
+        </button>
+
+        <button id="btn-sfx" type="button" title="開關音效" class="pill-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-[#4D3F35] flex items-center gap-1 cursor-pointer">
+          <span id="sfx-icon">🔔</span>
+          <span class="hidden sm:inline">音效</span>
+        </button>
+
+        <button id="btn-export-html" type="button" title="下載或複製完整 index.html（發佈 GitHub 用）" class="pill-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-[#2E9BFF] flex items-center gap-1 cursor-pointer">
+          <span>⬇️</span>
+          <span>下載網頁</span>
+        </button>
+
+        <button id="btn-stars" type="button" title="前往貼紙繪本" class="pill-gold px-4 py-1.5 rounded-full text-sm font-black flex items-center gap-1.5 cursor-pointer">
+          <span>☆</span>
+          <span id="header-stars" class="tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         6 BIG MAIN MODE TABS (Clean 2x3 Mobile / 3x2 Tablet / 6x1 Desktop)
+    ========================================================== -->
+    <nav aria-label="主要學習模式" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <button data-mode="book" class="mode-tab pill-pink rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-xl leading-none">📖</span>
+        <div class="text-left leading-tight">
+          <div class="text-sm font-black">繪本圖鑑</div>
+          <div class="text-[10px] font-bold opacity-85">Picture Book</div>
+        </div>
+      </button>
+
+      <button data-mode="write" class="mode-tab pill-white rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-xl leading-none">✍️</span>
+        <div class="text-left leading-tight">
+          <div class="text-sm font-black text-[#3A302A]">字母手寫</div>
+          <div class="text-[10px] font-bold text-[#95877A]">ABC Writing</div>
+        </div>
+      </button>
+
+      <button data-mode="quiz" class="mode-tab pill-white rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-xl leading-none">🎯</span>
+        <div class="text-left leading-tight">
+          <div class="text-sm font-black text-[#3A302A]">聽音找圖</div>
+          <div class="text-[10px] font-bold text-[#95877A]">Listen &amp; Find</div>
+        </div>
+      </button>
+
+      <button data-mode="spell" class="mode-tab pill-white rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-xl leading-none">🐝</span>
+        <div class="text-left leading-tight">
+          <div class="text-sm font-black text-[#3A302A]">拼字積木</div>
+          <div class="text-[10px] font-bold text-[#95877A]">Word Blocks</div>
+        </div>
+      </button>
+
+      <button data-mode="memory" class="mode-tab pill-white rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-xl leading-none">🃏</span>
+        <div class="text-left leading-tight">
+          <div class="text-sm font-black text-[#3A302A]">聲音翻翻樂</div>
+          <div class="text-[10px] font-bold text-[#95877A]">Sound Match</div>
+        </div>
+      </button>
+
+      <button data-mode="stickers" class="mode-tab pill-white rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-xl leading-none">🌈</span>
+        <div class="text-left leading-tight">
+          <div class="text-sm font-black text-[#3A302A]">貼紙繪本</div>
+          <div class="text-[10px] font-bold text-[#95877A]">Sticker Book</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         PARENT SEARCH BAR
+    ========================================================== -->
+    <div id="search-bar-wrap" class="relative">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg pointer-events-none">🔍</span>
+      <input id="search-input" type="search" placeholder="家長搜尋單字：輸入中文、英文或音節（例：兔子、rabbit、apple）" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border-[1.5px] border-[#EAE0CE] text-sm font-bold text-[#3A302A] placeholder:text-[#A39688] shadow-xs focus:outline-none focus:border-[#FF7B29] focus:ring-2 focus:ring-[#FF7B29]/20">
+    </div>
+
+    <!-- =========================================================
+         CATEGORY PILL RIBBON (Today's 5 + 9 Full Categories of 32 Words Each)
+    ========================================================== -->
+    <section id="category-strip-wrap" aria-label="單字主題分類">
+      <div id="category-ribbon" class="flex items-center gap-2.5 overflow-x-auto pb-2 pt-0.5 no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 1: 📖 繪本圖鑑 (PICTURE BOOK HERO + FILTERABLE WORD GRID)
+    ========================================================== -->
+    <section id="view-book" class="space-y-4">
+
+      <!-- One-Click Auto-Play Loop Control Bar (Word Only / Word + Sentence / Loop / Slow) -->
+      <div id="autoplay-bar" class="storybook-card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-lg leading-none">🎧</span>
+          <span class="text-xs sm:text-sm font-black text-[#3A302A]">一鍵輪播</span>
+          <span id="autoplay-status" class="px-2.5 py-0.5 rounded-full bg-[#FAF5EC] border border-[#EAE0CE] text-[11px] font-extrabold text-[#8A7D70]">
+            選一種模式開始聽
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btn-loop-word" type="button" class="pill-pink px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer">
+            <span>🔊</span><span>只播單字</span>
+          </button>
+
+          <button id="btn-loop-both" type="button" class="pill-blue px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer">
+            <span>💬</span><span>單字＋例句</span>
+          </button>
+
+          <button id="btn-loop-toggle" type="button" title="開關清單循環播放" class="pill-gold px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1 cursor-pointer">
+            <span>🔁</span><span id="loop-toggle-label">循環開</span>
+          </button>
+
+          <button id="btn-loop-slow" type="button" title="輪播時使用慢速朗讀" class="pill-white px-3 py-2 rounded-2xl text-xs font-extrabold text-[#4D3F35] flex items-center gap-1 cursor-pointer">
+            <span>🐢</span><span id="loop-slow-label">正常速</span>
+          </button>
+
+          <button id="btn-loop-stop" type="button" class="hidden pill-orange px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1 cursor-pointer">
+            <span>⏹️</span><span>停止</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Big Interactive Hero Showcase Card -->
+      <div id="hero-card" class="storybook-card rounded-[32px] p-5 sm:p-8 relative overflow-hidden">
+        <div id="hero-blob" class="absolute -top-12 -left-12 w-56 h-56 rounded-full opacity-65 pointer-events-none transition-colors duration-300" style="background:#FFE4D6"></div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+
+          <!-- Left Column: Picture Frame with Prev / Next Buttons -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="flex items-center justify-center gap-3 sm:gap-4 w-full">
+              <button id="hero-prev" type="button" aria-label="上一個單字" class="pill-white w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-sm text-[#4D3F35] shrink-0 cursor-pointer">
+                ◀
+              </button>
+
+              <div class="relative flex flex-col items-center">
+                <button id="hero-illust-btn" type="button" aria-label="點擊聽單字發音" class="illust-frame w-48 h-48 sm:w-56 sm:h-56 rounded-[30px] flex items-center justify-center cursor-pointer relative overflow-hidden">
+                  <div id="hero-illust" class="flex items-center justify-center w-full h-full p-4 select-none"></div>
+                </button>
+
+                <button id="hero-tap-pill" type="button" class="-mt-4 z-10 px-4 py-1.5 rounded-full bg-[#2E2522] text-white text-xs font-extrabold shadow-md flex items-center gap-1.5 cursor-pointer hover:bg-[#433733] active:scale-95 transition">
+                  <span>👆</span><span>點我聽發音</span>
+                </button>
+              </div>
+
+              <button id="hero-next" type="button" aria-label="下一個單字" class="pill-white w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-sm text-[#4D3F35] shrink-0 cursor-pointer">
+                ▶
+              </button>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <span id="hero-index-hint" class="text-xs font-bold text-[#9A8C7E] tabular-nums">第 1 / 32 個</span>
+              <button id="btn-hero-trace" type="button" class="px-2.5 py-0.5 rounded-full bg-[#FFF4DC] border border-[#F5D78E] text-[#8E5B00] text-[11px] font-black hover:bg-[#FFEBB8] cursor-pointer transition">
+                ✍️ 練習寫這個字
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Word Info, Syllables, Phonics Wave, 3 Action Buttons, Example Box -->
+          <div class="md:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="hero-zh-pill" class="px-3.5 py-1 rounded-full bg-[#FEF0C7] text-[#8B5A00] text-sm font-black">兔子</span>
+              <span id="hero-cat-pill" class="px-3 py-1 rounded-full bg-[#F5EFE6] text-[#6E6054] text-xs font-extrabold flex items-center gap-1">🐾 動物 Animals</span>
+              <span id="hero-level-pill" class="px-3 py-1 rounded-full bg-[#EFE8FF] text-[#6941C6] text-xs font-extrabold">基礎單字</span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 id="hero-word" class="text-4xl sm:text-5xl font-black tracking-tight text-[#2E2522] leading-none transition-colors duration-200">
+                rabbit
+              </h2>
+              <div id="hero-tiles" class="flex flex-wrap items-center gap-2 pt-1"></div>
+            </div>
+
+            <!-- Phonics & Stress Rhythm Strip -->
+            <div class="rounded-2xl bg-[#FAF5EC] border border-[#EFE6D6] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="text-xs font-extrabold text-[#9A8C7E]">發音</span>
+                <span id="hero-ipa" class="text-base font-extrabold text-[#4D3F35] tracking-wide">/ˈræb.ɪt/</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div id="hero-stress-svg" class="flex items-center" title="英文重音節奏圖"></div>
+                <span id="hero-stress-pill" class="px-2.5 py-0.5 rounded-lg bg-[#FFE4EC] text-[#D9386B] text-[11px] font-extrabold">重音第1音節</span>
+              </div>
+            </div>
+
+            <!-- 3 Chunky Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-say-normal" type="button" class="pill-pink px-5 py-2.5 rounded-2xl text-sm font-black flex items-center gap-2 cursor-pointer">
+                <span>🔊</span><span>念單字</span>
+              </button>
+              <button id="btn-say-slow" type="button" class="pill-green px-5 py-2.5 rounded-2xl text-sm font-black flex items-center gap-2 cursor-pointer">
+                <span>🐢</span><span>慢慢念</span>
+              </button>
+              <button id="btn-i-know" type="button" class="pill-gold px-5 py-2.5 rounded-2xl text-sm font-black flex items-center gap-2 cursor-pointer">
+                <span id="i-know-star">☆</span><span id="i-know-text">我會念了！</span>
+              </button>
+            </div>
+
+            <!-- Parent-Child Example Sentence Box -->
+            <div id="hero-sentence-box" class="rounded-2xl bg-[#F2F8FF] border-[1.5px] border-[#D7EAFF] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-200">
+              <div class="space-y-1">
+                <div class="text-xs font-extrabold text-[#3B82C4] flex items-center gap-1">
+                  <span>💬</span><span>親子跟著念例句</span>
+                </div>
+                <p id="hero-sentence" class="text-sm sm:text-base font-extrabold text-[#2E2522] leading-snug">
+                  The white rabbit hops on the grass.
+                </p>
+                <p id="hero-sentence-zh" class="text-xs font-bold text-[#7C7267]">
+                  白兔在草地上蹦蹦跳跳。
+                </p>
+              </div>
+              <button id="btn-say-sentence" type="button" class="pill-blue shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 cursor-pointer self-start sm:self-center">
+                <span>🔊</span><span>聽例句</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Word List Grid Header + Quick Level Filters -->
+      <div class="space-y-3 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 px-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="grid-cat-title" class="text-base sm:text-lg font-black text-[#3A302A] flex items-center gap-1.5">
+              <span>🐾</span><span>動物 Animals</span>
+            </h3>
+            <span id="grid-cat-count" class="px-2.5 py-0.5 rounded-full bg-white border border-[#EAE0CE] text-xs font-extrabold text-[#7D7063]">32 個單字</span>
+
+            <button id="btn-refresh-daily" type="button" class="hidden pill-white px-3 py-1 rounded-full text-xs font-extrabold text-[#FF7B29] cursor-pointer">
+              🔀 換一批 5 個
+            </button>
+
+            <button id="btn-print-vocab" type="button" title="列印本分類單字描紅學習單" class="pill-white px-3 py-1 rounded-full text-xs font-extrabold text-[#6E6054] flex items-center gap-1 cursor-pointer">
+              <span>🖨️</span><span>列印學習單</span>
+            </button>
+          </div>
+
+          <!-- Level / Learned quick filter pills -->
+          <div class="flex items-center gap-1 bg-white border border-[#EAE0CE] p-1 rounded-full">
+            <button data-bf="all" class="book-filter px-2.5 py-1 rounded-full text-xs font-black cursor-pointer">全部</button>
+            <button data-bf="1" class="book-filter px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer">🌱 基礎</button>
+            <button data-bf="2" class="book-filter px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer">🚀 進階</button>
+            <button data-bf="todo" class="book-filter px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer">✨ 未學會</button>
+          </div>
+        </div>
+
+        <div id="word-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <div id="empty-search" class="hidden storybook-card rounded-3xl py-12 text-center space-y-2">
+          <div class="text-5xl">🔍</div>
+          <p class="font-black text-base text-[#3A302A]">找不到符合條件的單字耶！</p>
+          <p class="text-xs font-bold text-[#8A7D70]">試著清除搜尋或切換「全部」篩選吧～</p>
+          <button id="btn-clear-search" type="button" class="mt-2 pill-orange px-5 py-2 rounded-full text-xs font-black cursor-pointer">
+            顯示全部單字
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: ✍️ 字母手寫 (ABC HANDWRITING & WORD TRACING STUDIO)
+    ========================================================== -->
+    <section id="view-write" class="hidden space-y-4">
+      <div class="storybook-card rounded-[32px] p-5 sm:p-7 space-y-5 relative overflow-hidden">
+        <div class="absolute -top-14 -right-14 w-52 h-52 rounded-full bg-[#FFF1D0] opacity-65 pointer-events-none"></div>
+
+        <!-- Studio Top Bar: Mode Switch (Uppercase / Lowercase / Word Tracing) + Print -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">✍️</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-[#3A302A]">字母手寫小教室</h2>
+              <p class="text-xs font-bold text-[#8A7D70]">跟著四線格與小蜜蜂筆順，用手指或滑鼠描寫英文字母！</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-1 bg-[#FAF5EC] border border-[#EAE0CE] p-1 rounded-full">
+              <button data-wmode="upper" class="wmode-btn px-3 py-1 rounded-full text-xs font-black cursor-pointer">大寫 ABC</button>
+              <button data-wmode="lower" class="wmode-btn px-3 py-1 rounded-full text-xs font-black cursor-pointer">小寫 abc</button>
+              <button data-wmode="word" class="wmode-btn px-3 py-1 rounded-full text-xs font-black cursor-pointer">📝 單字臨摹</button>
+            </div>
+
+            <button id="btn-print-abc" type="button" class="pill-white px-3 py-1.5 rounded-full text-xs font-extrabold text-[#5C4E43] flex items-center gap-1 cursor-pointer">
+              <span>🖨️</span><span>列印描紅紙</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- A-Z Picker Strip (shown in upper/lower modes) -->
+        <div id="abc-picker-wrap" class="relative z-10 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold text-[#8A7D70] px-1">
+            <span>選擇要練習的字母：</span>
+            <span id="abc-progress-text" class="tabular-nums font-black text-[#158A5A]">已完成 0 / 26 個字母</span>
+          </div>
+          <div id="abc-picker" class="flex items-center gap-1.5 overflow-x-auto pb-2 pt-0.5 no-scrollbar">
+            <!-- 26 A-Z pills populated by JS -->
+          </div>
+        </div>
+
+        <!-- Word Picker Strip (shown in word tracing mode) -->
+        <div id="word-trace-picker-wrap" class="hidden relative z-10 flex flex-wrap items-center justify-between gap-2 bg-[#FAF5EC] border border-[#EFE5D3] rounded-2xl px-4 py-2.5">
+          <div class="flex items-center gap-2">
+            <span id="wtrace-emoji" class="text-2xl">🐰</span>
+            <span class="text-sm font-black text-[#3A302A]">正在臨摹：<span id="wtrace-label" class="text-[#FF7B29]">rabbit</span></span>
+            <span id="wtrace-zh" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FEF0C7] text-[#8B5A00]">兔子</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="wtrace-prev" type="button" class="pill-white px-3 py-1 rounded-full text-xs font-black cursor-pointer">◀ 上一字</button>
+            <button id="wtrace-next" type="button" class="pill-white px-3 py-1 rounded-full text-xs font-black cursor-pointer">下一字 ▶</button>
+          </div>
+        </div>
+
+        <!-- Main Canvas + Side Phonics Card -->
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+          <!-- Canvas Area -->
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <!-- Four-line English Notebook Canvas Box -->
+            <div class="relative rounded-[28px] border-[3px] border-[#EFE5D3] bg-[#FFFDF9] shadow-[0_6px_0_#EAE0CE] overflow-hidden h-[290px] sm:h-[330px]">
+              <canvas id="write-canvas"></canvas>
+              <!-- Subtle line legend top-right -->
+              <div class="absolute top-2.5 right-3 flex items-center gap-2 text-[10px] font-extrabold text-[#A39688] pointer-events-none select-none">
+                <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-0.5 bg-sky-400"></i>天線</span>
+                <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-0.5 bg-rose-300"></i>中線</span>
+                <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-0.5 bg-amber-600/60"></i>底線</span>
+              </div>
+              <div id="write-stroke-hint-badge" class="hidden absolute top-2.5 left-3 px-2.5 py-1 rounded-full bg-[#FFF3C4] text-[#8A5600] text-xs font-black shadow-xs pointer-events-none">
+                🐝 跟著小蜜蜂一起寫喔！
+              </div>
+            </div>
+
+            <!-- Crayon Colors + Brush Size + Guide Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FAF5EC] border border-[#EFE5D3] rounded-2xl px-4 py-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-[#8A7D70]">蠟筆顏色</span>
+                <div id="crayon-palette" class="flex items-center gap-1.5">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <div class="flex items-center gap-1 bg-white border border-[#EAE0CE] rounded-full p-0.5">
+                  <button data-bsize="8" class="bsize-btn px-2 py-0.5 rounded-full text-[11px] font-black cursor-pointer">細</button>
+                  <button data-bsize="13" class="bsize-btn px-2 py-0.5 rounded-full text-[11px] font-black cursor-pointer">中</button>
+                  <button data-bsize="20" class="bsize-btn px-2 py-0.5 rounded-full text-[11px] font-black cursor-pointer">粗</button>
+                </div>
+
+                <label class="text-xs font-extrabold text-[#5C4E43] flex items-center gap-1.5 cursor-pointer select-none">
+                  <input id="chk-ghost" type="checkbox" checked="" class="w-4 h-4 accent-[#FF7B29] rounded cursor-pointer">
+                  <span>描紅底字</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Canvas Action Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button id="btn-write-demo" type="button" class="pill-purple px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer">
+                  <span>✨</span><span>筆順動畫</span>
+                </button>
+                <button id="btn-write-undo" type="button" class="pill-white px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-[#5C4E43] cursor-pointer">
+                  ↩️ 復原
+                </button>
+                <button id="btn-write-clear" type="button" class="pill-white px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-[#5C4E43] cursor-pointer">
+                  🧹 重寫
+                </button>
+              </div>
+
+              <button id="btn-write-done" type="button" class="pill-gold px-5 py-2.5 rounded-2xl text-sm font-black flex items-center gap-1.5 cursor-pointer">
+                <span>🌟</span><span>寫完了！拍拍手 (+1⭐)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Side Phonics & Example Companion Card -->
+          <div class="lg:col-span-4 rounded-[28px] bg-[#FAF5EC] border-[1.5px] border-[#EFE5D3] p-5 flex flex-col justify-between gap-4 text-center">
+            <div class="space-y-2">
+              <span id="write-side-badge" class="inline-block px-3 py-1 rounded-full bg-[#FEF0C7] text-[#8B5A00] text-xs font-black">字母自然發音卡</span>
+              <div id="write-side-big" class="text-5xl font-black text-[#2E2522] tracking-wide pt-1">A a</div>
+              <div id="write-side-phonics" class="text-xs font-extrabold text-[#D9386B] bg-[#FFE4EC] inline-block px-3 py-1 rounded-full">
+                /æ/ · 像「欸」的音
+              </div>
+            </div>
+
+            <button id="write-side-word-card" type="button" class="bg-white border-2 border-[#EFE5D3] rounded-3xl p-4 shadow-xs hover:border-[#FF7B29] transition cursor-pointer space-y-1.5">
+              <div id="write-side-emoji" class="text-6xl leading-none">🍎</div>
+              <div id="write-side-word" class="text-xl font-black text-[#2E2522]">apple</div>
+              <div id="write-side-zh" class="text-xs font-extrabold text-[#8A7D70]">蘋果</div>
+            </button>
+
+            <div class="flex flex-col gap-2">
+              <button id="btn-write-speak-letter" type="button" class="pill-pink w-full py-2.5 rounded-2xl text-sm font-black flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>🔊</span><span id="btn-write-speak-label">聽字母與單字</span>
+              </button>
+              <div class="flex items-center gap-2">
+                <button id="btn-write-prev" type="button" class="pill-white flex-1 py-2 rounded-2xl text-xs font-black text-[#4D3F35] cursor-pointer">◀ 上一個</button>
+                <button id="btn-write-next" type="button" class="pill-orange flex-1 py-2 rounded-2xl text-xs font-black cursor-pointer">下一個 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: 🎯 聽音找圖 (LISTEN & FIND)
+    ========================================================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="storybook-card rounded-[32px] p-5 sm:p-8 max-w-3xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🎯</span>
+            <div>
+              <h2 class="text-lg font-black text-[#3A302A]">聽音找圖小遊戲</h2>
+              <p id="quiz-cat-sub" class="text-xs font-bold text-[#8A7D70]">目前主題：動物 Animals</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-pill" class="px-3 py-1 rounded-full bg-[#FFF4DC] text-[#9A6300] text-xs font-black tabular-nums">第 1 / 8 題</span>
+            <span id="quiz-streak-pill" class="px-3 py-1 rounded-full bg-[#FFE4EC] text-[#D9386B] text-xs font-black tabular-nums">🔥 連對 0</span>
+          </div>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-[#F3EBD9] overflow-hidden">
+          <div id="quiz-bar" class="h-full rounded-full bg-[#FF5D8F] transition-all duration-300" style="width:12.5%"></div>
+        </div>
+
+        <div id="quiz-active" class="space-y-6">
+          <div class="rounded-3xl bg-[#FAF5EC] border border-[#EFE5D3] p-5 text-center space-y-3">
+            <p class="text-sm font-extrabold text-[#6E6054]">豎起小耳朵聽聽看，是哪一張繪本卡片呢？</p>
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <button id="quiz-play" type="button" class="pill-pink px-6 py-3 rounded-2xl text-sm sm:text-base font-black flex items-center gap-2 cursor-pointer">
+                <span>🔊</span><span>再聽一次</span>
+              </button>
+              <button id="quiz-slow" type="button" class="pill-green px-5 py-3 rounded-2xl text-sm font-black flex items-center gap-1.5 cursor-pointer">
+                <span>🐢</span><span>慢慢念</span>
+              </button>
+            </div>
+            <p id="quiz-feedback" class="text-sm font-black min-h-[22px]"></p>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-2 gap-4"></div>
+        </div>
+
+        <div id="quiz-finish" class="hidden text-center py-6 space-y-4">
+          <div class="text-7xl">🏆</div>
+          <h3 class="text-2xl font-black text-[#3A302A]">耶！全部挑戰完成！</h3>
+          <p id="quiz-win-score" class="text-base font-black text-[#FF7B29]">答對 8 / 8 題 · 獲得 +5 ⭐</p>
+          <p class="text-xs font-bold text-[#8A7D70]">小寶貝的耳朵真靈敏，已經把星星收進貼紙繪本囉！</p>
+          <div class="flex items-center justify-center gap-3 pt-2 flex-wrap">
+            <button id="quiz-replay" type="button" class="pill-pink px-6 py-3 rounded-2xl text-sm font-black cursor-pointer">🔄 再玩一輪</button>
+            <button id="quiz-to-stickers" type="button" class="pill-gold px-5 py-3 rounded-2xl text-sm font-black cursor-pointer">🌈 去看貼紙繪本</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: 🐝 拼字積木 (WORD BLOCKS SPELLING)
+    ========================================================== -->
+    <section id="view-spell" class="hidden">
+      <div class="storybook-card rounded-[32px] p-5 sm:p-8 max-w-3xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🐝</span>
+            <div>
+              <h2 class="text-lg font-black text-[#3A302A]">拼字積木小達人</h2>
+              <p class="text-xs font-bold text-[#8A7D70]">點一點下面的字母積木，把英文單字拼出來吧！（也支援鍵盤打字）</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="spell-badge" class="px-3 py-1 rounded-full bg-[#FFF4DC] text-[#9A6300] text-xs font-black tabular-nums">第 1 題</span>
+            <button id="spell-hint" type="button" class="pill-gold px-3.5 py-1.5 rounded-full text-xs font-black cursor-pointer">💡 提示一字</button>
+            <button id="spell-skip" type="button" class="pill-white px-3.5 py-1.5 rounded-full text-xs font-black text-[#5C4E43] cursor-pointer">⏭️ 換一題</button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-[#FAF5EC] border border-[#EFE5D3] p-5 flex flex-col items-center text-center gap-2">
+          <div id="spell-emoji" class="text-7xl leading-none select-none">🐰</div>
+          <div id="spell-zh" class="text-2xl font-black text-[#2E2522]">兔子</div>
+          <div id="spell-ph" class="text-xs font-extrabold text-[#9A8C7E]">rab-bit</div>
+          <div class="flex items-center gap-2.5 pt-1">
+            <button id="spell-play" type="button" class="pill-pink px-4 py-2 rounded-2xl text-xs font-black flex items-center gap-1.5 cursor-pointer">
+              <span>🔊</span><span>念單字</span>
+            </button>
+            <button id="spell-slow" type="button" class="pill-green px-4 py-2 rounded-2xl text-xs font-black flex items-center gap-1 cursor-pointer">
+              <span>🐢</span><span>慢慢念</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slots -->
+        <div id="spell-slots" class="flex flex-wrap items-center justify-center gap-2 min-h-[58px]"></div>
+        <p id="spell-fb" class="text-center text-sm font-black min-h-[22px]"></p>
+
+        <!-- Scrambled Wooden Letter Blocks -->
+        <div id="spell-pool" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <button id="spell-clear" type="button" class="pill-white px-4 py-2 rounded-2xl text-xs font-black text-[#5C4E43] cursor-pointer">🧹 清空重排</button>
+          <button id="spell-next" type="button" class="hidden pill-green px-6 py-2.5 rounded-2xl text-sm font-black cursor-pointer">下一題 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: 🃏 聲音翻翻樂 (SOUND MATCH MEMORY)
+    ========================================================== -->
+    <section id="view-memory" class="hidden">
+      <div class="storybook-card rounded-[32px] p-5 sm:p-7 max-w-3xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🃏</span>
+            <div>
+              <h2 class="text-lg font-black text-[#3A302A]">聲音翻翻樂</h2>
+              <p class="text-xs font-bold text-[#8A7D70]">翻開卡片聽發音，幫「繪本圖片」找到對應的「英文單字」好朋友！</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-3 py-1.5 rounded-full bg-[#FAF5EC] border border-[#EFE5D3] text-xs font-extrabold text-[#5D5046] tabular-nums">
+              配對 <span id="mem-matched">0</span> / 6
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-[#FAF5EC] border border-[#EFE5D3] text-xs font-extrabold text-[#5D5046] tabular-nums">
+              翻牌 <span id="mem-moves">0</span> 次
+            </span>
+            <button id="mem-restart" type="button" class="pill-orange px-4 py-1.5 rounded-full text-xs font-black cursor-pointer">
+              🔄 換新卡片
+            </button>
+          </div>
+        </div>
+
+        <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-3.5"></div>
+
+        <div id="memory-win" class="hidden rounded-3xl bg-[#EEFCF5] border-2 border-[#A7EBC9] p-5 text-center space-y-2.5 anim-bounce">
+          <div class="text-4xl">🎉🌟🎉</div>
+          <p class="text-lg font-black text-[#128052]">太厲害了！全部配對成功！獲得 +5 ⭐</p>
+          <button id="mem-again" type="button" class="pill-green px-6 py-2.5 rounded-2xl text-sm font-black cursor-pointer">
+            再抽 6 組新單字玩一次
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: 🌈 貼紙繪本 (STICKER ALBUM & PROGRESS)
+    ========================================================== -->
+    <section id="view-stickers" class="hidden space-y-5">
+      <div class="storybook-card rounded-[32px] p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFF2CC] border-2 border-[#FFD666] flex items-center justify-center text-3xl">🌈</div>
+            <div>
+              <h2 class="text-xl font-black text-[#3A302A]">我的貼紙繪本</h2>
+              <p class="text-xs sm:text-sm font-bold text-[#8A7D70]">念單字、寫字母、玩拼字與遊戲，就能收集星星與閃亮貼紙喔！</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="px-3.5 py-2 rounded-2xl bg-[#FFF7DC] border border-[#F6DB8B] text-center">
+              <div id="st-stars" class="text-lg font-black text-[#D48A00] tabular-nums">2</div>
+              <div class="text-[10px] font-extrabold text-[#8A7034]">收集星星 ⭐</div>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-[#ECFAF3] border border-[#B9EBD2] text-center">
+              <div id="st-learned" class="text-lg font-black text-[#158A5A] tabular-nums">0 / 288</div>
+              <div class="text-[10px] font-extrabold text-[#3D7A5E]">我會念了 ✅</div>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-[#F3EDFF] border border-[#D8C7FF] text-center">
+              <div id="st-written" class="text-lg font-black text-[#6D28D9] tabular-nums">0 / 26</div>
+              <div class="text-[10px] font-extrabold text-[#6D28D9]">字母手寫 ✍️</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-black text-[#5C4E43] flex items-center gap-1.5">
+            <span>✨ 榮譽貼紙收集冊</span>
+            <span class="text-xs font-bold text-[#9A8C7E]">（點已解鎖的貼紙會有歡呼音效喔！）</span>
+          </h3>
+          <div id="sticker-album" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-[#EFE5D3]">
+          <h3 class="text-sm font-black text-[#5C4E43]">📚 9 大主題學習進度（每類 32 個單字）</h3>
+          <div id="cat-progress-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div id="parent-reset-row" class="pt-3 border-t border-[#EFE5D3] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[#9A8C7E]">學習進度會自動保存在這台裝置中。</span>
+          <button id="btn-reset-all" type="button" class="font-extrabold text-[#D9386B] hover:underline cursor-pointer">
+            家長管理：重置所有星星與進度
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center py-4 text-xs font-bold text-[#9C8E80]">
+      🐻 にこにこ English 親子英文互動繪本 · 9 大主題 × 每類 32 字（共 <span id="footer-total">288</span> 字）· A–Z 字母手寫與自然發音
+    </footer>
+  </div>
+
+  <!-- Built-in Export / Download index.html Modal (Zero localhost needed!) -->
+  <div id="export-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-lg storybook-card rounded-[32px] p-5 sm:p-6 space-y-4 anim-bounce max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⬇️</span>
+          <div>
+            <h3 class="text-lg font-black text-[#3A302A]">取得正式網站檔 index.html</h3>
+            <p class="text-xs font-bold text-[#8A7D70]">免連線本機，直接下載或複製後就能上傳 GitHub Pages！</p>
+          </div>
+        </div>
+        <button id="export-close" type="button" class="pill-white w-9 h-9 rounded-full font-black text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="export-download-btn" type="button" class="pill-pink py-3 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer">
+          <span>⬇️</span><span>下載 index.html</span>
+        </button>
+        <button id="export-copy-btn" type="button" class="pill-blue py-3 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer">
+          <span>📋</span><span id="export-copy-label">一鍵複製完整程式碼</span>
+        </button>
+      </div>
+
+      <p id="export-status" class="text-center text-xs font-black text-[#158A5A] min-h-[18px]"></p>
+
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-extrabold text-[#8A7D70]">
+          <span>保險備用區（點框框自動全選，按 Ctrl+C / Cmd+C 複製）：</span>
+          <span id="export-size" class="tabular-nums">約 195 KB</span>
+        </div>
+        <textarea id="export-textarea" readonly="" rows="4" class="w-full rounded-2xl bg-[#FAF5EC] border border-[#EAE0CE] p-2.5 text-[11px] font-mono text-[#5C4E43] focus:outline-none focus:border-[#FF7B29]"></textarea>
+      </div>
+
+      <div class="rounded-2xl bg-[#F2F8FF] border border-[#D7EAFF] p-3.5 text-xs font-bold text-[#475569] space-y-1 leading-relaxed">
+        <div class="font-black text-[#1D4ED8]">🚀 GitHub Pages 上線 3 步驟：</div>
+        <div>1. 前往 <b>github.com/new</b> 建立公開儲存庫 <code>kids-english-vocab</code>。</div>
+        <div>2. 點 <b>uploading an existing file</b> 拖入 <code>index.html</code>（或點 <b>creating a new file</b> 檔名打 <code>index.html</code> 貼上程式碼）→ 按 <b>Commit changes</b>。</div>
+        <div>3. 進 <b>Settings → Pages</b>，Branch 選 <code>main</code> 與 <code>/ (root)</code> → <b>Save</b>，等 1 分鐘即上線！</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Capture clean pristine HTML BEFORE any runtime DOM mutations (for 1-click export!)
+    const PRISTINE_INDEX_HTML = (() => {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll("style").forEach((el) => {
+          if (el.id !== "app-custom-css") el.remove();
+        });
+        return "<!DOCTYPE html>\n" + clone.outerHTML;
+      } catch {
+        return "";
+      }
+    })();
+
+    // =========================================================================
+    // 1. CUSTOM KAWAII STORYBOOK SVGS
+    // =========================================================================
+    const KAWAII_SVGS = {
+      rabbit: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <ellipse cx="66" cy="54" rx="16" ry="38" transform="rotate(-7 66 54)" fill="#FFFFFF" stroke="#DDD2C6" stroke-width="4"/>
+          <ellipse cx="66" cy="57" rx="8.5" ry="26" transform="rotate(-7 66 57)" fill="#FFB3C6"/>
+          <ellipse cx="114" cy="54" rx="16" ry="38" transform="rotate(7 114 54)" fill="#FFFFFF" stroke="#DDD2C6" stroke-width="4"/>
+          <ellipse cx="114" cy="57" rx="8.5" ry="26" transform="rotate(7 114 57)" fill="#FFB3C6"/>
+          <ellipse cx="90" cy="116" rx="48" ry="42" fill="#FFFFFF" stroke="#DDD2C6" stroke-width="4"/>
+          <circle cx="71" cy="114" r="5" fill="#2E2522"/>
+          <circle cx="69.5" cy="112.5" r="1.5" fill="#FFFFFF"/>
+          <circle cx="109" cy="114" r="5" fill="#2E2522"/>
+          <circle cx="107.5" cy="112.5" r="1.5" fill="#FFFFFF"/>
+          <ellipse cx="60" cy="123" rx="8" ry="4.5" fill="#FFABC0" opacity="0.78"/>
+          <ellipse cx="120" cy="123" rx="8" ry="4.5" fill="#FFABC0" opacity="0.78"/>
+          <polygon points="86,119 94,119 90,124" fill="#FF85A1"/>
+          <path d="M81 126 Q90 135 99 126" fill="none" stroke="#2E2522" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`,
+      dog: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <ellipse cx="43" cy="96" rx="18" ry="34" transform="rotate(14 43 96)" fill="#B57A4A" stroke="#9B6338" stroke-width="3.5"/>
+          <ellipse cx="137" cy="96" rx="18" ry="34" transform="rotate(-14 137 96)" fill="#B57A4A" stroke="#9B6338" stroke-width="3.5"/>
+          <ellipse cx="90" cy="102" rx="49" ry="45" fill="#E8B884" stroke="#D39F69" stroke-width="3.5"/>
+          <ellipse cx="90" cy="116" rx="22" ry="17" fill="#FFF4E3"/>
+          <circle cx="70" cy="96" r="5" fill="#2E2522"/>
+          <circle cx="68.5" cy="94.5" r="1.5" fill="#FFFFFF"/>
+          <circle cx="110" cy="96" r="5" fill="#2E2522"/>
+          <circle cx="108.5" cy="94.5" r="1.5" fill="#FFFFFF"/>
+          <ellipse cx="57" cy="107" rx="7.5" ry="4.5" fill="#FF9EB5" opacity="0.75"/>
+          <ellipse cx="123" cy="107" rx="7.5" ry="4.5" fill="#FF9EB5" opacity="0.75"/>
+          <ellipse cx="90" cy="109" rx="6.5" ry="4.5" fill="#3D2B22"/>
+          <path d="M82 117 Q90 125 98 117" fill="none" stroke="#3D2B22" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="90" cy="126" rx="5" ry="6" fill="#FF7B9C"/>
+        </svg>`,
+      cat: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <polygon points="46,84 54,42 84,68" fill="#FFD39B" stroke="#E8B57B" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="55,76 59,53 75,68" fill="#FFB3C6"/>
+          <polygon points="134,84 126,42 96,68" fill="#FFD39B" stroke="#E8B57B" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="125,76 121,53 105,68" fill="#FFB3C6"/>
+          <ellipse cx="90" cy="106" rx="50" ry="43" fill="#FFD39B" stroke="#E8B57B" stroke-width="3.5"/>
+          <path d="M84 65 L84 78 M90 63 L90 79 M96 65 L96 78" stroke="#E09E5B" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="70" cy="104" r="5" fill="#2E2522"/>
+          <circle cx="110" cy="104" r="5" fill="#2E2522"/>
+          <ellipse cx="58" cy="113" rx="7.5" ry="4.5" fill="#FF9EB5" opacity="0.78"/>
+          <ellipse cx="122" cy="113" rx="7.5" ry="4.5" fill="#FF9EB5" opacity="0.78"/>
+          <polygon points="86,110 94,110 90,115" fill="#FF85A1"/>
+          <path d="M78 118 Q84 124 90 118 Q96 124 102 118" fill="none" stroke="#3A2D28" stroke-width="3" stroke-linecap="round"/>
+          <path d="M36 105 L54 108 M36 115 L54 115 M126 108 L144 105 M126 115 L144 115" stroke="#B68B61" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+      panda: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <circle cx="52" cy="60" r="18" fill="#3B3533"/>
+          <circle cx="128" cy="60" r="18" fill="#3B3533"/>
+          <ellipse cx="90" cy="104" rx="52" ry="45" fill="#FFFFFF" stroke="#DDD2C6" stroke-width="4"/>
+          <ellipse cx="68" cy="102" rx="14" ry="17" transform="rotate(14 68 102)" fill="#3B3533"/>
+          <ellipse cx="112" cy="102" rx="14" ry="17" transform="rotate(-14 112 102)" fill="#3B3533"/>
+          <circle cx="70" cy="101" r="4" fill="#FFFFFF"/><circle cx="71" cy="101" r="2" fill="#2E2522"/>
+          <circle cx="110" cy="101" r="4" fill="#FFFFFF"/><circle cx="109" cy="101" r="2" fill="#2E2522"/>
+          <ellipse cx="54" cy="116" rx="7" ry="4.5" fill="#FF9EB5" opacity="0.78"/>
+          <ellipse cx="126" cy="116" rx="7" ry="4.5" fill="#FF9EB5" opacity="0.78"/>
+          <ellipse cx="90" cy="113" rx="6.5" ry="4.5" fill="#3B3533"/>
+          <path d="M81 121 Q90 128 99 121" fill="none" stroke="#3B3533" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      bear: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <circle cx="52" cy="62" r="18" fill="#B97C4B"/><circle cx="52" cy="62" r="10" fill="#F2C6A0"/>
+          <circle cx="128" cy="62" r="18" fill="#B97C4B"/><circle cx="128" cy="62" r="10" fill="#F2C6A0"/>
+          <ellipse cx="90" cy="105" rx="52" ry="45" fill="#CE8E59" stroke="#B67844" stroke-width="3.5"/>
+          <ellipse cx="90" cy="118" rx="22" ry="16" fill="#FFF2DE"/>
+          <circle cx="69" cy="99" r="5" fill="#2E2522"/><circle cx="111" cy="99" r="5" fill="#2E2522"/>
+          <ellipse cx="57" cy="111" rx="8" ry="4.5" fill="#FF9EB5" opacity="0.78"/>
+          <ellipse cx="123" cy="111" rx="8" ry="4.5" fill="#FF9EB5" opacity="0.78"/>
+          <ellipse cx="90" cy="111" rx="6.5" ry="4.5" fill="#432C20"/>
+          <path d="M81 119 Q90 127 99 119" fill="none" stroke="#432C20" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      frog: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <circle cx="60" cy="66" r="20" fill="#7ED957" stroke="#5FB93B" stroke-width="3.5"/>
+          <circle cx="120" cy="66" r="20" fill="#7ED957" stroke="#5FB93B" stroke-width="3.5"/>
+          <circle cx="60" cy="66" r="11" fill="#FFFFFF"/><circle cx="60" cy="66" r="5.5" fill="#2E2522"/>
+          <circle cx="120" cy="66" r="11" fill="#FFFFFF"/><circle cx="120" cy="66" r="5.5" fill="#2E2522"/>
+          <ellipse cx="90" cy="110" rx="54" ry="40" fill="#7ED957" stroke="#5FB93B" stroke-width="3.5"/>
+          <ellipse cx="90" cy="126" rx="34" ry="18" fill="#E9FBD8"/>
+          <ellipse cx="52" cy="108" rx="8" ry="5" fill="#FF9EB5" opacity="0.78"/>
+          <ellipse cx="128" cy="108" rx="8" ry="5" fill="#FF9EB5" opacity="0.78"/>
+          <path d="M72 108 Q90 122 108 108" fill="none" stroke="#2D4A22" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`,
+      apple: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <path d="M90 56 Q90 34 100 28" fill="none" stroke="#8D5A36" stroke-width="6" stroke-linecap="round"/>
+          <path d="M92 44 Q114 24 126 38 Q112 56 92 44 Z" fill="#46C987"/>
+          <path d="M90 62 C62 46 34 72 40 108 C45 140 68 154 90 146 C112 154 135 140 140 108 C146 72 118 46 90 62 Z" fill="#FF5D6C" stroke="#E54857" stroke-width="3.5"/>
+          <ellipse cx="64" cy="84" rx="8" ry="13" transform="rotate(-24 64 84)" fill="#FFFFFF" opacity="0.35"/>
+          <circle cx="74" cy="108" r="4.8" fill="#2E2522"/><circle cx="106" cy="108" r="4.8" fill="#2E2522"/>
+          <ellipse cx="63" cy="117" rx="7" ry="4" fill="#FFB3C1" opacity="0.85"/>
+          <ellipse cx="117" cy="117" rx="7" ry="4" fill="#FFB3C1" opacity="0.85"/>
+          <path d="M82 117 Q90 125 98 117" fill="none" stroke="#2E2522" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      strawberry: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <path d="M90 152 C54 148 40 106 46 78 C52 54 74 52 90 54 C106 52 128 54 134 78 C140 106 126 148 90 152 Z" fill="#FF5C77" stroke="#E0435E" stroke-width="3.5"/>
+          <path d="M58 60 Q74 42 90 54 Q106 42 122 60 Q106 68 90 62 Q74 68 58 60 Z" fill="#47C983" stroke="#31A868" stroke-width="2.5"/>
+          <circle cx="74" cy="100" r="4.8" fill="#2E2522"/><circle cx="106" cy="100" r="4.8" fill="#2E2522"/>
+          <ellipse cx="64" cy="109" rx="7" ry="4" fill="#FFC2CF" opacity="0.85"/>
+          <ellipse cx="116" cy="109" rx="7" ry="4" fill="#FFC2CF" opacity="0.85"/>
+          <path d="M82 108 Q90 116 98 108" fill="none" stroke="#2E2522" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="64" cy="82" r="2.2" fill="#FFE699"/><circle cx="116" cy="82" r="2.2" fill="#FFE699"/>
+          <circle cx="74" cy="128" r="2.2" fill="#FFE699"/><circle cx="106" cy="128" r="2.2" fill="#FFE699"/><circle cx="90" cy="136" r="2.2" fill="#FFE699"/>
+        </svg>`,
+      sun: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <g stroke="#FFA826" stroke-width="7" stroke-linecap="round">
+            <line x1="90" y1="22" x2="90" y2="38"/><line x1="90" y1="142" x2="90" y2="158"/>
+            <line x1="22" y1="90" x2="38" y2="90"/><line x1="142" y1="90" x2="158" y2="90"/>
+            <line x1="42" y1="42" x2="53" y2="53"/><line x1="127" y1="127" x2="138" y2="138"/>
+            <line x1="138" y1="42" x2="127" y2="53"/><line x1="53" y1="127" x2="42" y2="138"/>
+          </g>
+          <circle cx="90" cy="90" r="42" fill="#FFD447" stroke="#F4B41A" stroke-width="4"/>
+          <circle cx="74" cy="88" r="4.8" fill="#3A2A1A"/><circle cx="106" cy="88" r="4.8" fill="#3A2A1A"/>
+          <ellipse cx="64" cy="97" rx="7" ry="4" fill="#FF9278" opacity="0.7"/>
+          <ellipse cx="116" cy="97" rx="7" ry="4" fill="#FF9278" opacity="0.7"/>
+          <path d="M81 98 Q90 107 99 98" fill="none" stroke="#3A2A1A" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      cloud: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <path d="M52 128 H130 C145 128 154 116 154 103 C154 91 144 81 132 80 C128 60 111 48 92 48 C72 48 56 62 53 81 C39 83 30 94 30 106 C30 119 40 128 52 128 Z" fill="#FFFFFF" stroke="#CFE3F5" stroke-width="4"/>
+          <circle cx="74" cy="98" r="4.8" fill="#3A302A"/><circle cx="108" cy="98" r="4.8" fill="#3A302A"/>
+          <ellipse cx="63" cy="107" rx="7" ry="4" fill="#FFB3C6" opacity="0.8"/>
+          <ellipse cx="119" cy="107" rx="7" ry="4" fill="#FFB3C6" opacity="0.8"/>
+          <path d="M84 107 Q91 114 98 107" fill="none" stroke="#3A302A" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      car: `
+        <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44">
+          <path d="M46 98 L62 64 H118 L134 98 Z" fill="#FF7B54" stroke="#E05D38" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="28" y="94" width="124" height="36" rx="16" fill="#FF6B5B" stroke="#E05040" stroke-width="3.5"/>
+          <path d="M68 72 H112 L122 94 H58 Z" fill="#DDF3FF"/>
+          <circle cx="58" cy="132" r="16" fill="#4A423E"/><circle cx="58" cy="132" r="7" fill="#FFF7E8"/>
+          <circle cx="122" cy="132" r="16" fill="#4A423E"/><circle cx="122" cy="132" r="7" fill="#FFF7E8"/>
+          <circle cx="38" cy="109" r="5" fill="#FFE066"/><circle cx="142" cy="109" r="5" fill="#FFE066"/>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 2. A-Z PHONICS & TEXTBOOK VECTOR STROKE PATHS (0..100 Coordinate Space)
+    //    Sky line y=18, Midline y=48, Baseline y=78, Descender y=93
+    // =========================================================================
+    function arcPts(cx, cy, rx, ry, degStart, degEnd, steps = 16) {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = ((degStart + ((degEnd - degStart) * i) / steps) * Math.PI) / 180;
+        pts.push([+(cx + rx * Math.cos(a)).toFixed(1), +(cy + ry * Math.sin(a)).toFixed(1)]);
+      }
+      return pts;
+    }
+
+    const ABC_DATA = [
+      { l: "A", ph: "/æ/ · 像「欸」的音", w: "apple", e: "🍎", zh: "蘋果" },
+      { l: "B", ph: "/b/ · 像「ㄅ」的音", w: "bear", e: "🐻", zh: "熊" },
+      { l: "C", ph: "/k/ · 像「ㄎ」的音", w: "cat", e: "🐱", zh: "小貓" },
+      { l: "D", ph: "/d/ · 像「ㄉ」的音", w: "dog", e: "🐶", zh: "小狗" },
+      { l: "E", ph: "/e/ · 像「ㄟ」的音", w: "elephant", e: "🐘", zh: "大象" },
+      { l: "F", ph: "/f/ · 上齒輕咬下唇", w: "fish", e: "🐟", zh: "魚" },
+      { l: "G", ph: "/ɡ/ · 像「ㄍ」的音", w: "grape", e: "🍇", zh: "葡萄" },
+      { l: "H", ph: "/h/ · 像「ㄏ」吐氣", w: "hat", e: "🧢", zh: "帽子" },
+      { l: "I", ph: "/ɪ/ · 短促的「一」", w: "ice cream", e: "🍦", zh: "冰淇淋" },
+      { l: "J", ph: "/dʒ/ · 像「ㄐ」的音", w: "juice", e: "🧃", zh: "果汁" },
+      { l: "K", ph: "/k/ · 清脆的「ㄎ」", w: "kite", e: "🪁", zh: "風箏" },
+      { l: "L", ph: "/l/ · 舌尖頂上顎", w: "lion", e: "🦁", zh: "獅子" },
+      { l: "M", ph: "/m/ · 閉嘴「ㄇ」音", w: "moon", e: "🌕", zh: "月亮" },
+      { l: "N", ph: "/n/ · 輕輕鼻音「ㄋ」", w: "nose", e: "👃", zh: "鼻子" },
+      { l: "O", ph: "/ɑː/ · 圓嘴「喔」音", w: "orange", e: "🍊", zh: "柳橙" },
+      { l: "P", ph: "/p/ · 像「ㄆ」爆破", w: "panda", e: "🐼", zh: "熊貓" },
+      { l: "Q", ph: "/kw/ · 像「ㄎㄨ」音", w: "queen", e: "👑", zh: "皇后" },
+      { l: "R", ph: "/r/ · 捲舌「ㄖ」音", w: "rabbit", e: "🐰", zh: "兔子" },
+      { l: "S", ph: "/s/ · 小蛇「嘶」音", w: "sun", e: "☀️", zh: "太陽" },
+      { l: "T", ph: "/t/ · 輕輕「ㄊ」音", w: "tiger", e: "🐯", zh: "老虎" },
+      { l: "U", ph: "/ʌ/ · 短促「啊」音", w: "umbrella", e: "☂️", zh: "雨傘" },
+      { l: "V", ph: "/v/ · 振動下唇音", w: "volcano", e: "🌋", zh: "火山" },
+      { l: "W", ph: "/w/ · 圓唇「屋」音", w: "whale", e: "🐳", zh: "鯨魚" },
+      { l: "X", ph: "/ks/ · 像「克斯」音", w: "box", e: "📦", zh: "盒子" },
+      { l: "Y", ph: "/j/ · 像「耶」的音", w: "yo-yo", e: "🪀", zh: "溜溜球" },
+      { l: "Z", ph: "/z/ · 蜜蜂「嗡茲」音", w: "zebra", e: "🦓", zh: "斑馬" }
+    ];
+
+    // Clean elementary handwriting strokes in normalized 0..100 square centered at x=50
+    const UPPER_STROKES = {
+      A: [[[50,18],[28,78]], [[50,18],[72,78]], [[35,56],[65,56]]],
+      B: [[[34,18],[34,78]], [[34,18],[54,18],...arcPts(54,33,14,15,-90,90,12),[34,48]], [[34,48],[56,48],...arcPts(56,63,16,15,-90,90,12),[34,78]]],
+      C: [arcPts(53,48,23,30,-42,-318,22)],
+      D: [[[33,18],[33,78]], [[33,18],[48,18],...arcPts(48,48,24,30,-90,90,18),[33,78]]],
+      E: [[[34,18],[34,78]], [[34,18],[68,18]], [[34,48],[62,48]], [[34,78],[68,78]]],
+      F: [[[35,18],[35,78]], [[35,18],[69,18]], [[35,48],[62,48]]],
+      G: [[...arcPts(52,48,23,30,-38,-355,24)], [[53,50],[75,50],[75,78]]],
+      H: [[[33,18],[33,78]], [[67,18],[67,78]], [[33,48],[67,48]]],
+      I: [[[50,18],[50,78]], [[36,18],[64,18]], [[36,78],[64,78]]],
+      J: [[[60,18],[60,60],...arcPts(47,60,13,18,0,175,14)], [[44,18],[72,18]]],
+      K: [[[34,18],[34,78]], [[68,18],[34,50]], [[44,41],[69,78]]],
+      L: [[[35,18],[35,78],[69,78]]],
+      M: [[[26,78],[26,18]], [[26,18],[50,58],[74,18]], [[74,18],[74,78]]],
+      N: [[[31,78],[31,18]], [[31,18],[69,78]], [[69,78],[69,18]]],
+      O: [arcPts(50,48,23,30,-90,-450,28)],
+      P: [[[35,18],[35,78]], [[35,18],[55,18],...arcPts(55,34,15,16,-90,90,14),[35,50]]],
+      Q: [arcPts(50,48,23,30,-90,-450,28), [[55,62],[74,81]]],
+      R: [[[35,18],[35,78]], [[35,18],[55,18],...arcPts(55,34,15,16,-90,90,14),[35,50]], [[50,50],[70,78]]],
+      S: [[...arcPts(50,33,18,15,-35,-270,14), ...arcPts(50,63,18,15,-90,150,14)]],
+      T: [[[28,18],[72,18]], [[50,18],[50,78]]],
+      U: [[[32,18],[32,57],...arcPts(50,57,18,21,180,0,16),[68,18]]],
+      V: [[[30,18],[50,78],[70,18]]],
+      W: [[[22,18],[36,78],[50,36],[64,78],[78,18]]],
+      X: [[[31,18],[69,78]], [[69,18],[31,78]]],
+      Y: [[[30,18],[50,48]], [[70,18],[50,48],[50,78]]],
+      Z: [[[31,18],[69,18],[31,78],[69,78]]]
+    };
+
+    const LOWER_STROKES = {
+      a: [arcPts(48,63,15,15,-35,-380,22), [[63,48],[63,78]]],
+      b: [[[36,18],[36,78]], [[36,63],...arcPts(51,63,15,15,180,-180,22)]],
+      c: [arcPts(52,63,16,15,-40,-320,20)],
+      d: [arcPts(48,63,15,15,-30,-380,22), [[63,18],[63,78]]],
+      e: [[[36,63],[65,63],...arcPts(50,63,15,15,0,-325,22)]],
+      f: [[...arcPts(56,30,11,12,-25,-180,12),[45,78]], [[34,48],[62,48]]],
+      g: [arcPts(48,63,15,15,-30,-380,22), [[63,48],[63,80],...arcPts(49,80,14,13,0,170,14)]],
+      h: [[[36,18],[36,78]], [[36,60],...arcPts(50,60,14,12,180,0,12),[64,78]]],
+      i: [[[50,48],[50,78]], [[50,32],[50,35]]],
+      j: [[[54,48],[54,80],...arcPts(44,80,10,13,0,165,12)], [[54,32],[54,35]]],
+      k: [[[36,18],[36,78]], [[63,48],[36,64]], [[45,59],[65,78]]],
+      l: [[[50,18],[50,78]]],
+      m: [[[26,48],[26,78]], [[26,59],...arcPts(38,59,12,11,180,0,10),[50,78]], [[50,59],...arcPts(62,59,12,11,180,0,10),[74,78]]],
+      n: [[[36,48],[36,78]], [[36,60],...arcPts(50,60,14,12,180,0,12),[64,78]]],
+      o: [arcPts(50,63,16,15,-90,-450,24)],
+      p: [[[36,48],[36,93]], [[36,63],...arcPts(51,63,15,15,180,-180,22)]],
+      q: [arcPts(48,63,15,15,-30,-380,22), [[63,48],[63,93]]],
+      r: [[[40,48],[40,78]], [[40,60],...arcPts(52,60,12,12,180,305,10)]],
+      s: [[...arcPts(50,55.5,12,7.5,-30,-270,12), ...arcPts(50,70.5,12,7.5,-90,155,12)]],
+      t: [[[49,26],[49,70],...arcPts(56,70,7,8,180,60,8)], [[36,48],[63,48]]],
+      u: [[[36,48],[36,65],...arcPts(49,65,13,13,180,0,14),[62,48],[62,78]]],
+      v: [[[35,48],[50,78],[65,48]]],
+      w: [[[26,48],[38,78],[50,54],[62,78],[74,48]]],
+      x: [[[36,48],[64,78]], [[64,48],[36,78]]],
+      y: [[[36,48],[50,76]], [[64,48],[44,93]]],
+      z: [[[36,48],[64,48],[36,78],[64,78]]]
+    };
+
+    // =========================================================================
+    // 3. CURRICULUM DATA — 9 Categories × 32 Unique Words = 288 Words Total
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: "animals", nameZh: "動物", nameEn: "Animals", icon: "🐾", blob: "#FFE4D6", accent: "#FF7B29",
+        words: [
+          { w: "rabbit", e: "🐰", zh: "兔子", ph: "rab-bit · /ˈræb.ɪt/", l: 1, s: "The white rabbit hops on the grass.", sz: "兔子在草地上蹦蹦跳跳喔。" },
+          { w: "dog", e: "🐶", zh: "小狗", ph: "dog · /dɔːɡ/", l: 1, s: "The friendly dog wags its tail.", sz: "友善的小狗開心地搖尾巴。" },
+          { w: "cat", e: "🐱", zh: "小貓", ph: "cat · /kæt/", l: 1, s: "My little cat likes to take a nap.", sz: "我的小貓喜歡睡午覺。" },
+          { w: "panda", e: "🐼", zh: "熊貓", ph: "pan-da · /ˈpæn.də/", l: 1, s: "The cute panda chews green bamboo.", sz: "可愛的熊貓正在啃綠竹子。" },
+          { w: "bear", e: "🐻", zh: "熊", ph: "bear · /ber/", l: 1, s: "The big bear loves sweet honey.", sz: "大熊最喜歡甜甜的蜂蜜。" },
+          { w: "frog", e: "🐸", zh: "青蛙", ph: "frog · /frɑːɡ/", l: 1, s: "The green frog jumps onto a leaf.", sz: "綠色的青蛙跳到樹葉上。" },
+          { w: "bird", e: "🐦", zh: "小鳥", ph: "bird · /bɜːrd/", l: 1, s: "A blue bird sings in the tree.", sz: "一隻藍色的鳥在樹上唱歌。" },
+          { w: "fish", e: "🐟", zh: "魚", ph: "fish · /fɪʃ/", l: 1, s: "The orange fish swims very fast.", sz: "這隻橘色的魚游得很快。" },
+          { w: "duck", e: "🦆", zh: "鴨子", ph: "duck · /dʌk/", l: 1, s: "Five yellow ducks swim in the pond.", sz: "五隻黃色鴨子在池塘裡游泳。" },
+          { w: "cow", e: "🐮", zh: "乳牛", ph: "cow · /kaʊ/", l: 1, s: "The cow gives us fresh milk.", sz: "乳牛給我們新鮮的牛奶。" },
+          { w: "pig", e: "🐷", zh: "小豬", ph: "pig · /pɪɡ/", l: 1, s: "The pink pig plays in the mud.", sz: "粉紅小豬在泥巴裡玩耍。" },
+          { w: "sheep", e: "🐑", zh: "綿羊", ph: "sheep · /ʃiːp/", l: 1, s: "The sheep has soft white wool.", sz: "綿羊有柔軟的白羊毛。" },
+          { w: "horse", e: "🐴", zh: "馬", ph: "horse · /hɔːrs/", l: 1, s: "The brown horse runs across the farm.", sz: "棕色的馬奔跑在農場上。" },
+          { w: "chicken", e: "🐔", zh: "小雞", ph: "chick-en · /ˈtʃɪk.ɪn/", l: 1, s: "The chicken pecks at the corn.", sz: "小雞正在啄食玉米。" },
+          { w: "turtle", e: "🐢", zh: "烏龜", ph: "tur-tle · /ˈtɜːr.təl/", l: 1, s: "The turtle walks slowly with its shell.", sz: "烏龜背著殼慢慢地走。" },
+          { w: "lion", e: "🦁", zh: "獅子", ph: "li-on · /ˈlaɪ.ən/", l: 1, s: "The lion roars loudly in the wild.", sz: "獅子在草原上大聲吼叫。" },
+          { w: "tiger", e: "🐯", zh: "老虎", ph: "ti-ger · /ˈtaɪ.ɡər/", l: 1, s: "A tiger has orange and black stripes.", sz: "老虎有橘色和黑色的條紋。" },
+          { w: "elephant", e: "🐘", zh: "大象", ph: "el-e-phant · /ˈel.ɪ.fənt/", l: 1, s: "The elephant sprays water with its trunk.", sz: "大象用長鼻子噴水。" },
+          { w: "monkey", e: "🐵", zh: "猴子", ph: "mon-key · /ˈmʌŋ.ki/", l: 1, s: "The playful monkey eats a banana.", sz: "調皮的猴子正在吃香蕉。" },
+          { w: "giraffe", e: "🦒", zh: "長頸鹿", ph: "gi-raffe · /dʒəˈræf/", l: 2, s: "The tall giraffe reaches high leaves.", sz: "高大的長頸鹿吃得到高處的樹葉。" },
+          { w: "zebra", e: "🦓", zh: "斑馬", ph: "ze-bra · /ˈziː.brə/", l: 2, s: "A zebra wears black and white stripes.", sz: "斑馬身上有黑白相間的條紋。" },
+          { w: "koala", e: "🐨", zh: "無尾熊", ph: "ko-a-la · /koʊˈɑː.lə/", l: 2, s: "The sleepy koala hugs a tree.", sz: "愛睡覺的無尾熊抱著樹幹。" },
+          { w: "kangaroo", e: "🦘", zh: "袋鼠", ph: "kan-ga-roo · /ˌkæŋ.ɡəˈruː/", l: 2, s: "The kangaroo carries her baby in a pouch.", sz: "袋鼠把寶寶裝在育兒袋裡。" },
+          { w: "penguin", e: "🐧", zh: "企鵝", ph: "pen-guin · /ˈpeŋ.ɡwɪn/", l: 2, s: "The penguin waddles on the snow.", sz: "企鵝在雪地上搖搖擺擺地走。" },
+          { w: "dolphin", e: "🐬", zh: "海豚", ph: "dol-phin · /ˈdɑːl.fɪn/", l: 2, s: "The smart dolphin leaps out of the sea.", sz: "聰明的海豚躍出水面。" },
+          { w: "whale", e: "🐳", zh: "鯨魚", ph: "whale · /weɪl/", l: 2, s: "The blue whale is a giant ocean friend.", sz: "藍鯨是海洋裡的巨大朋友。" },
+          { w: "shark", e: "🦈", zh: "鯊魚", ph: "shark · /ʃɑːrk/", l: 2, s: "A shark swims deep in the ocean.", sz: "鯊魚在深海裡游泳。" },
+          { w: "octopus", e: "🐙", zh: "章魚", ph: "oc-to-pus · /ˈɑːk.tə.pəs/", l: 2, s: "An octopus has eight wiggly arms.", sz: "章魚有八隻會扭動的手臂。" },
+          { w: "butterfly", e: "🦋", zh: "蝴蝶", ph: "but-ter-fly · /ˈbʌt.ər.flaɪ/", l: 2, s: "A colorful butterfly lands on a flower.", sz: "彩色的蝴蝶停在花朵上。" },
+          { w: "bee", e: "🐝", zh: "蜜蜂", ph: "bee · /biː/", l: 1, s: "The busy bee buzzes in the garden.", sz: "忙碌的蜜蜂在花園裡嗡嗡飛。" },
+          { w: "fox", e: "🦊", zh: "狐狸", ph: "fox · /fɑːks/", l: 2, s: "The clever fox has a fluffy tail.", sz: "聰明的狐狸有一條蓬鬆的尾巴。" },
+          { w: "owl", e: "🦉", zh: "貓頭鷹", ph: "owl · /aʊl/", l: 2, s: "The wise owl stays awake at night.", sz: "聰明的貓頭鷹在夜晚保持清醒。" }
+        ]
+      },
+      {
+        id: "colors", nameZh: "顏色形狀", nameEn: "Colors", icon: "🎨", blob: "#E0F2FE", accent: "#0EA5E9",
+        words: [
+          { w: "red", e: "🔴", zh: "紅色", ph: "red · /red/", l: 1, s: "The shiny fire truck is red.", sz: "亮晶晶的消防車是紅色的。" },
+          { w: "blue", e: "🔵", zh: "藍色", ph: "blue · /bluː/", l: 1, s: "Look up at the clear blue sky.", sz: "抬頭看看清澈的藍天。" },
+          { w: "yellow", e: "🟡", zh: "黃色", ph: "yel-low · /ˈjel.oʊ/", l: 1, s: "The bright sun shines yellow.", sz: "明亮的太陽發出黃色光芒。" },
+          { w: "green", e: "🟢", zh: "綠色", ph: "green · /ɡriːn/", l: 1, s: "Fresh grass in the park is green.", sz: "公園裡的新鮮草地是綠色的。" },
+          { w: "orange", e: "🟠", zh: "橘色", ph: "or-ange · /ˈɔːr.ɪndʒ/", l: 1, s: "Pumpkins turn bright orange in fall.", sz: "南瓜在秋天變成亮橘色。" },
+          { w: "purple", e: "🟣", zh: "紫色", ph: "pur-ple · /ˈpɜːr.pəl/", l: 1, s: "Mix red and blue to make purple.", sz: "紅色加藍色就會變成紫色。" },
+          { w: "pink", e: "🩷", zh: "粉紅色", ph: "pink · /pɪŋk/", l: 1, s: "Cherry blossoms are soft pink.", sz: "櫻花是柔和的粉紅色。" },
+          { w: "brown", e: "🟤", zh: "棕色", ph: "brown · /braʊn/", l: 1, s: "The wooden tree trunk is brown.", sz: "木頭樹幹是棕色的。" },
+          { w: "black", e: "⚫", zh: "黑色", ph: "black · /blæk/", l: 1, s: "The night sky is dark black.", sz: "夜晚的天空是黑色的。" },
+          { w: "white", e: "⚪", zh: "白色", ph: "white · /waɪt/", l: 1, s: "Fluffy clouds look bright white.", sz: "蓬鬆的雲朵看起來潔白無瑕。" },
+          { w: "gray", e: "🩶", zh: "灰色", ph: "gray · /ɡreɪ/", l: 1, s: "A big elephant has gray skin.", sz: "大象有著灰色的皮膚。" },
+          { w: "gold", e: "🥇", zh: "金色", ph: "gold · /ɡoʊld/", l: 2, s: "The winner gets a shiny gold medal.", sz: "冠軍得到一面閃亮的金牌。" },
+          { w: "silver", e: "🥈", zh: "銀色", ph: "sil-ver · /ˈsɪl.vər/", l: 2, s: "The silver moon glows softly.", sz: "銀色的月亮柔和地發亮。" },
+          { w: "rainbow", e: "🌈", zh: "彩虹", ph: "rain-bow · /ˈreɪn.boʊ/", l: 1, s: "A rainbow has seven pretty colors.", sz: "彩虹有七種美麗的顏色。" },
+          { w: "sky blue", e: "🩵", zh: "天藍色", ph: "sky blue · /skaɪ bluː/", l: 2, s: "I painted my room sky blue.", sz: "我把房間漆成天藍色。" },
+          { w: "dark green", e: "🌲", zh: "深綠色", ph: "dark green · /dɑːrk ɡriːn/", l: 2, s: "Pine trees are dark green all year.", sz: "松樹一整年都是深綠色的。" },
+          { w: "beige", e: "🐚", zh: "米色", ph: "beige · /beɪʒ/", l: 2, s: "The seashell on the sand is beige.", sz: "沙灘上的貝殼是米色的。" },
+          { w: "turquoise", e: "💎", zh: "藍綠色", ph: "tur-quoise · /ˈtɜːr.kwɔɪz/", l: 2, s: "The tropical sea looks turquoise.", sz: "熱帶海水呈現漂亮的藍綠色。" },
+          { w: "circle", e: "⭕", zh: "圓形", ph: "cir-cle · /ˈsɜːr.kəl/", l: 1, s: "A round wheel is a circle.", sz: "圓圓的輪子是圓形的。" },
+          { w: "square", e: "🟥", zh: "正方形", ph: "square · /skwer/", l: 1, s: "A square has four equal sides.", sz: "正方形有四條一樣長的邊。" },
+          { w: "triangle", e: "🔺", zh: "三角形", ph: "tri-an-gle · /ˈtraɪ.æŋ.ɡəl/", l: 1, s: "A slice of pizza looks like a triangle.", sz: "一片披薩看起來像三角形。" },
+          { w: "rectangle", e: "▬", zh: "長方形", ph: "rec-tan-gle · /ˈrek.tæŋ.ɡəl/", l: 2, s: "Our classroom door is a rectangle.", sz: "我們教室的門是長方形的。" },
+          { w: "star", e: "⭐", zh: "星形", ph: "star · /stɑːr/", l: 1, s: "Draw a shiny golden star.", sz: "畫一顆閃亮的金色星星。" },
+          { w: "heart", e: "❤️", zh: "愛心形", ph: "heart · /hɑːrt/", l: 1, s: "I cut a red heart for Mom.", sz: "我剪了一顆紅愛心送給媽媽。" },
+          { w: "oval", e: "🥚", zh: "橢圓形", ph: "o-val · /ˈoʊ.vəl/", l: 2, s: "An egg has a smooth oval shape.", sz: "雞蛋有著光滑的橢圓形狀。" },
+          { w: "diamond", e: "🔷", zh: "菱形", ph: "di-a-mond · /ˈdaɪ.mənd/", l: 2, s: "My flying kite is a diamond.", sz: "我放的風箏是菱形的。" },
+          { w: "pentagon", e: "⬟", zh: "五邊形", ph: "pen-ta-gon · /ˈpen.tə.ɡɑːn/", l: 2, s: "A pentagon has five straight sides.", sz: "五邊形有五條直線邊。" },
+          { w: "hexagon", e: "⬡", zh: "六邊形", ph: "hex-a-gon · /ˈhek.sə.ɡɑːn/", l: 2, s: "Bees build tiny hexagon cells.", sz: "蜜蜂會築出小小的六邊形蜂巢。" },
+          { w: "cube", e: "🧊", zh: "正方體", ph: "cube · /kjuːb/", l: 2, s: "A toy block is shaped like a cube.", sz: "積木方塊的形狀像正方體。" },
+          { w: "cone", e: "🍦", zh: "圓錐體", ph: "cone · /koʊn/", l: 2, s: "A party hat looks like a cone.", sz: "派對帽看起來像圓錐體。" },
+          { w: "sphere", e: "🔮", zh: "球體", ph: "sphere · /sfɪr/", l: 2, s: "Our planet Earth is a big sphere.", sz: "我們的地球是一個大球體。" },
+          { w: "crescent", e: "🌙", zh: "新月形", ph: "cres-cent · /ˈkres.ənt/", l: 2, s: "Tonight the moon is a thin crescent.", sz: "今晚的月亮是彎彎的新月形。" }
+        ]
+      },
+      {
+        id: "food", nameZh: "食物水果", nameEn: "Food", icon: "🍎", blob: "#FFE2EB", accent: "#FF5D8F",
+        words: [
+          { w: "apple", e: "🍎", zh: "蘋果", ph: "ap-ple · /ˈæp.əl/", l: 1, s: "I eat a crunchy red apple.", sz: "我吃了一顆脆脆的紅蘋果。" },
+          { w: "strawberry", e: "🍓", zh: "草莓", ph: "straw-ber-ry · /ˈstrɔː.ber.i/", l: 1, s: "I put a red strawberry on my cake.", sz: "我在蛋糕上放了一顆紅草莓。" },
+          { w: "banana", e: "🍌", zh: "香蕉", ph: "ba-na-na · /bəˈnæn.ə/", l: 1, s: "Peel the yellow banana before eating.", sz: "吃黃色香蕉前要先剝皮。" },
+          { w: "orange", e: "🍊", zh: "柳橙", ph: "or-ange · /ˈɔːr.ɪndʒ/", l: 1, s: "This orange is sweet and juicy.", sz: "這顆柳橙又甜又多汁。" },
+          { w: "grape", e: "🍇", zh: "葡萄", ph: "grape · /ɡreɪp/", l: 1, s: "Purple grapes grow in bunches.", sz: "紫色的葡萄長成一串一串的。" },
+          { w: "watermelon", e: "🍉", zh: "西瓜", ph: "wa-ter-mel-on · /ˈwɔː.tər.mel.ən/", l: 2, s: "Cold watermelon tastes great in summer.", sz: "夏天吃冰涼的西瓜超棒。" },
+          { w: "peach", e: "🍑", zh: "水蜜桃", ph: "peach · /piːtʃ/", l: 1, s: "The pink peach smells so sweet.", sz: "粉紅水蜜桃聞起來好香甜。" },
+          { w: "pear", e: "🍐", zh: "梨子", ph: "pear · /per/", l: 1, s: "Mom slices a green pear for snack.", sz: "媽媽切了一顆綠梨子當點心。" },
+          { w: "pineapple", e: "🍍", zh: "鳳梨", ph: "pine-ap-ple · /ˈpaɪn.æp.əl/", l: 2, s: "A pineapple wears a leafy crown.", sz: "鳳梨頭上戴著葉子皇冠。" },
+          { w: "mango", e: "🥭", zh: "芒果", ph: "man-go · /ˈmæŋ.ɡoʊ/", l: 2, s: "Sweet mango makes yummy ice cream.", sz: "香甜的芒果可以做成美味冰淇淋。" },
+          { w: "cherry", e: "🍒", zh: "櫻桃", ph: "cher-ry · /ˈtʃer.i/", l: 2, s: "Two shiny cherries sit on top.", sz: "兩顆亮晶晶的櫻桃放在最上面。" },
+          { w: "lemon", e: "🍋", zh: "檸檬", ph: "lem-on · /ˈlem.ən/", l: 1, s: "A yellow lemon tastes very sour.", sz: "黃色的檸檬吃起來非常酸。" },
+          { w: "carrot", e: "🥕", zh: "紅蘿蔔", ph: "car-rot · /ˈkær.ət/", l: 1, s: "Carrots help keep our eyes healthy.", sz: "紅蘿蔔能讓我們的眼睛更健康。" },
+          { w: "tomato", e: "🍅", zh: "番茄", ph: "to-ma-to · /təˈmeɪ.toʊ/", l: 1, s: "The red tomato is round and bright.", sz: "紅番茄又圓又亮。" },
+          { w: "broccoli", e: "🥦", zh: "花椰菜", ph: "broc-co-li · /ˈbrɑː.kəl.i/", l: 2, s: "Broccoli looks like a tiny green tree.", sz: "花椰菜看起來像一棵小小綠樹。" },
+          { w: "corn", e: "🌽", zh: "玉米", ph: "corn · /kɔːrn/", l: 1, s: "Warm buttered corn is delicious.", sz: "熱騰騰的奶油玉米真好吃。" },
+          { w: "bread", e: "🍞", zh: "麵包", ph: "bread · /bred/", l: 1, s: "We toast soft bread for breakfast.", sz: "我們早餐烤柔軟的麵包吃。" },
+          { w: "rice", e: "🍚", zh: "米飯", ph: "rice · /raɪs/", l: 1, s: "I eat a warm bowl of white rice.", sz: "我吃了一碗熱呼呼的白米飯。" },
+          { w: "noodles", e: "🍜", zh: "麵條", ph: "noo-dles · /ˈnuː.dəlz/", l: 1, s: "She slurps long noodles with chopsticks.", sz: "她用筷子吸溜吸溜地吃長麵條。" },
+          { w: "pizza", e: "🍕", zh: "披薩", ph: "piz-za · /ˈpiːt.sə/", l: 1, s: "Let us share a hot cheese pizza.", sz: "我們一起分享熱呼呼的起司披薩吧。" },
+          { w: "burger", e: "🍔", zh: "漢堡", ph: "bur-ger · /ˈbɜːr.ɡər/", l: 1, s: "Dad grills a tasty burger for lunch.", sz: "爸爸午餐烤了美味的漢堡。" },
+          { w: "sandwich", e: "🥪", zh: "三明治", ph: "sand-wich · /ˈsænd.wɪtʃ/", l: 2, s: "I pack a sandwich for our picnic.", sz: "我帶了三明治去野餐。" },
+          { w: "soup", e: "🥣", zh: "湯", ph: "soup · /suːp/", l: 1, s: "Blow on the hot soup before tasting.", sz: "喝熱湯之前要先吹涼喔。" },
+          { w: "salad", e: "🥗", zh: "沙拉", ph: "sal-ad · /ˈsæl.əd/", l: 2, s: "Fresh salad has many crisp veggies.", sz: "新鮮沙拉裡有許多清脆蔬菜。" },
+          { w: "egg", e: "🥚", zh: "雞蛋", ph: "egg · /eɡ/", l: 1, s: "I like a boiled egg in the morning.", sz: "我早上喜歡吃水煮蛋。" },
+          { w: "cheese", e: "🧀", zh: "起司", ph: "cheese · /tʃiːz/", l: 1, s: "The little mouse loves yellow cheese.", sz: "小老鼠最喜歡黃色起司。" },
+          { w: "milk", e: "🥛", zh: "牛奶", ph: "milk · /mɪlk/", l: 1, s: "Drink a glass of milk to grow strong.", sz: "喝一杯牛奶幫助長高長壯。" },
+          { w: "juice", e: "🧃", zh: "果汁", ph: "juice · /dʒuːs/", l: 1, s: "I drink cold apple juice after play.", sz: "玩完後我喝冰涼的蘋果汁。" },
+          { w: "cake", e: "🎂", zh: "蛋糕", ph: "cake · /keɪk/", l: 1, s: "Happy birthday! Blow out the cake candles.", sz: "生日快樂！吹熄蛋糕上的蠟燭吧。" },
+          { w: "cookie", e: "🍪", zh: "餅乾", ph: "cook-ie · /ˈkʊk.i/", l: 1, s: "Grandma baked a chocolate chip cookie.", sz: "奶奶烤了巧克力豆餅乾。" },
+          { w: "ice cream", e: "🍦", zh: "冰淇淋", ph: "ice cream · /ˈaɪs kriːm/", l: 2, s: "My ice cream cone is melting fast!", sz: "我的甜筒冰淇淋融化得好快！" },
+          { w: "donut", e: "🍩", zh: "甜甜圈", ph: "do-nut · /ˈdoʊ.nʌt/", l: 2, s: "This pink donut has rainbow sprinkles.", sz: "這個粉紅甜甜圈上有彩色糖粒。" }
+        ]
+      },
+      {
+        id: "vehicles", nameZh: "交通工具", nameEn: "Vehicles", icon: "🚗", blob: "#FEF0C7", accent: "#F59E0B",
+        words: [
+          { w: "car", e: "🚗", zh: "汽車", ph: "car · /kɑːr/", l: 1, s: "Buckle your seat belt in the car.", sz: "坐汽車時要繫好安全帶喔。" },
+          { w: "bus", e: "🚌", zh: "公車", ph: "bus · /bʌs/", l: 1, s: "The yellow school bus stops here.", sz: "黃色校車會在這裡停靠。" },
+          { w: "train", e: "🚆", zh: "火車", ph: "train · /treɪn/", l: 1, s: "Choo-choo! The fast train goes through a tunnel.", sz: "嘟嘟！快速的火車穿過隧道。" },
+          { w: "airplane", e: "✈️", zh: "飛機", ph: "air-plane · /ˈer.pleɪn/", l: 1, s: "The airplane flies above the white clouds.", sz: "飛機飛在白雲之上。" },
+          { w: "bicycle", e: "🚲", zh: "腳踏車", ph: "bi-cy-cle · /ˈbaɪ.sɪ.kəl/", l: 2, s: "Wear a helmet when riding a bicycle.", sz: "騎腳踏車時要戴上安全帽。" },
+          { w: "boat", e: "⛵", zh: "小船", ph: "boat · /boʊt/", l: 1, s: "The little sailboat glides on the water.", sz: "小帆船在水面上輕輕滑行。" },
+          { w: "ship", e: "🚢", zh: "大船", ph: "ship · /ʃɪp/", l: 1, s: "A giant ship crosses the blue ocean.", sz: "巨大的輪船航行在藍色大海上。" },
+          { w: "truck", e: "🚚", zh: "卡車", ph: "truck · /trʌk/", l: 1, s: "The big truck delivers fresh fruit.", sz: "大卡車運送新鮮的水果。" },
+          { w: "taxi", e: "🚕", zh: "計程車", ph: "tax-i · /ˈtæk.si/", l: 1, s: "We wave to a yellow taxi on the street.", sz: "我們在街上向黃色計程車招手。" },
+          { w: "subway", e: "🚇", zh: "捷運", ph: "sub-way · /ˈsʌb.weɪ/", l: 2, s: "The subway runs quickly under the city.", sz: "捷運在城市地下快速行駛。" },
+          { w: "helicopter", e: "🚁", zh: "直升機", ph: "hel-i-cop-ter · /ˈhel.ɪ.kɑːp.tər/", l: 2, s: "The helicopter blades spin round and round.", sz: "直升機的螺旋槳轉啊轉。" },
+          { w: "rocket", e: "🚀", zh: "火箭", ph: "rock-et · /ˈrɑː.kɪt/", l: 1, s: "Three, two, one! The rocket blasts into space!", sz: "三、二、一！火箭發射飛向太空！" },
+          { w: "motorcycle", e: "🏍️", zh: "機車", ph: "mo-tor-cy-cle · /ˈmoʊ.tər.saɪ.kəl/", l: 2, s: "A motorcycle zooms down the road.", sz: "機車沿著馬路呼嘯而過。" },
+          { w: "ambulance", e: "🚑", zh: "救護車", ph: "am-bu-lance · /ˈæm.bjə.ləns/", l: 2, s: "The ambulance rushes to help sick people.", sz: "救護車趕著去幫助生病的人。" },
+          { w: "fire truck", e: "🚒", zh: "消防車", ph: "fire truck · /ˈfaɪər trʌk/", l: 2, s: "The red fire truck has a long ladder.", sz: "紅色消防車有長長的雲梯。" },
+          { w: "police car", e: "🚓", zh: "警車", ph: "po-lice car · /pəˈliːs kɑːr/", l: 2, s: "The police car keeps our town safe.", sz: "警車守護我們小鎮的安全。" },
+          { w: "home", e: "🏠", zh: "家", ph: "home · /hoʊm/", l: 1, s: "Home is the coziest place in the world.", sz: "家是世界上最溫暖舒適的地方。" },
+          { w: "school", e: "🏫", zh: "學校", ph: "school · /skuːl/", l: 1, s: "I meet my friends at school every day.", sz: "我每天在學校和朋友見面。" },
+          { w: "park", e: "🌳", zh: "公園", ph: "park · /pɑːrk/", l: 1, s: "We walk our dog in the sunny park.", sz: "我們在陽光公園裡遛狗。" },
+          { w: "zoo", e: "🦓", zh: "動物園", ph: "zoo · /zuː/", l: 1, s: "Let us visit the pandas at the zoo!", sz: "我們去動物園看熊貓吧！" },
+          { w: "hospital", e: "🏥", zh: "醫院", ph: "hos-pi-tal · /ˈhɑːs.pɪ.təl/", l: 2, s: "Doctors and nurses work at the hospital.", sz: "醫生和護理師在醫院裡工作。" },
+          { w: "store", e: "🏪", zh: "商店", ph: "store · /stɔːr/", l: 1, s: "We buy milk at the corner store.", sz: "我們在街角商店買牛奶。" },
+          { w: "market", e: "🧺", zh: "市場", ph: "mar-ket · /ˈmɑːr.kɪt/", l: 2, s: "Fresh apples are sold at the market.", sz: "市場裡賣著新鮮的蘋果。" },
+          { w: "bakery", e: "🥐", zh: "麵包店", ph: "ba-ker-y · /ˈbeɪ.kər.i/", l: 2, s: "Warm bread smells amazing in the bakery.", sz: "麵包店裡剛出爐的麵包好香喔。" },
+          { w: "farm", e: "🚜", zh: "農場", ph: "farm · /fɑːrm/", l: 1, s: "Cows and sheep live on the green farm.", sz: "乳牛和綿羊住在綠油油的農場上。" },
+          { w: "museum", e: "🏛️", zh: "博物館", ph: "mu-se-um · /mjuːˈziː.əm/", l: 2, s: "We saw huge dinosaurs at the museum.", sz: "我們在博物館看到巨大的恐龍模型。" },
+          { w: "beach", e: "🏖️", zh: "海灘", ph: "beach · /biːtʃ/", l: 1, s: "I collect pretty shells at the beach.", sz: "我在海灘撿了好多漂亮貝殼。" },
+          { w: "airport", e: "🛫", zh: "機場", ph: "air-port · /ˈer.pɔːrt/", l: 2, s: "Big planes take off from the airport.", sz: "大飛機從機場起飛。" },
+          { w: "station", e: "🚉", zh: "車站", ph: "sta-tion · /ˈsteɪ.ʃən/", l: 2, s: "Wait behind the yellow line at the station.", sz: "在車站要站在黃線後面等車。" },
+          { w: "bridge", e: "🌉", zh: "橋", ph: "bridge · /brɪdʒ/", l: 2, s: "Cars drive over the long bridge.", sz: "汽車開過長長的大橋。" },
+          { w: "street", e: "🛣️", zh: "街道", ph: "street · /striːt/", l: 1, s: "Look both ways before crossing the street.", sz: "過馬路前要先左右看清楚。" },
+          { w: "playground", e: "🛝", zh: "遊樂場", ph: "play-ground · /ˈpleɪ.ɡraʊnd/", l: 2, s: "I love the slide and swings at the playground.", sz: "我好喜歡遊樂場的溜滑梯和盪鞦韆。" }
+        ]
+      },
+      {
+        id: "nature", nameZh: "天氣自然", nameEn: "Nature", icon: "☀️", blob: "#DCFCE7", accent: "#20B87A",
+        words: [
+          { w: "sun", e: "☀️", zh: "太陽", ph: "sun · /sʌn/", l: 1, s: "The warm sun rises every morning.", sz: "溫暖的太陽每天早上都會升起。" },
+          { w: "cloud", e: "☁️", zh: "雲", ph: "cloud · /klaʊd/", l: 1, s: "That white cloud looks like a bunny.", sz: "那朵白雲看起來像一隻兔子。" },
+          { w: "moon", e: "🌕", zh: "月亮", ph: "moon · /muːn/", l: 1, s: "The round moon shines at night.", sz: "圓圓的月亮在夜晚發亮。" },
+          { w: "rain", e: "🌧️", zh: "雨", ph: "rain · /reɪn/", l: 1, s: "Take your umbrella in the rain.", sz: "下雨時要記得帶雨傘喔。" },
+          { w: "snow", e: "❄️", zh: "雪", ph: "snow · /snoʊ/", l: 1, s: "We build a snowman in the snow.", sz: "我們在雪地裡堆雪人。" },
+          { w: "wind", e: "💨", zh: "風", ph: "wind · /wɪnd/", l: 1, s: "The cool wind blows the leaves.", sz: "涼爽的風吹動著樹葉。" },
+          { w: "storm", e: "⛈️", zh: "暴風雨", ph: "storm · /stɔːrm/", l: 2, s: "Stay safe indoors during a storm.", sz: "暴風雨來臨時要待在室內才安全。" },
+          { w: "thunder", e: "🔊", zh: "雷聲", ph: "thun-der · /ˈθʌn.dər/", l: 2, s: "Boom! We heard loud thunder outside.", sz: "轟隆！我們聽到外面響亮的雷聲。" },
+          { w: "lightning", e: "⚡", zh: "閃電", ph: "light-ning · /ˈlaɪt.nɪŋ/", l: 2, s: "Bright lightning flashes in the clouds.", sz: "明亮的閃電在雲層中劃過。" },
+          { w: "fog", e: "🌫️", zh: "霧", ph: "fog · /fɑːɡ/", l: 2, s: "Morning fog hides the tall hills.", sz: "早晨的濃霧遮住了高山。" },
+          { w: "sky", e: "🌤️", zh: "天空", ph: "sky · /skaɪ/", l: 1, s: "Birds fly high in the open sky.", sz: "鳥兒在寬廣的天空高高飛翔。" },
+          { w: "tree", e: "🌳", zh: "樹", ph: "tree · /triː/", l: 1, s: "Let us sit under the shady tree.", sz: "我們坐在涼爽的樹蔭下吧。" },
+          { w: "flower", e: "🌸", zh: "花", ph: "flow-er · /ˈflaʊ.ər/", l: 1, s: "Water the flower so it can bloom.", sz: "幫花澆水它就會綻放。" },
+          { w: "grass", e: "🌿", zh: "草", ph: "grass · /ɡræs/", l: 1, s: "Soft green grass tickles my feet.", sz: "柔軟的綠草弄得我腳癢癢的。" },
+          { w: "leaf", e: "🍃", zh: "樹葉", ph: "leaf · /liːf/", l: 1, s: "A little ladybug rests on a leaf.", sz: "一隻小瓢蟲停在樹葉上休息。" },
+          { w: "mountain", e: "⛰️", zh: "山", ph: "moun-tain · /ˈmaʊn.tən/", l: 1, s: "Snow sits on top of the high mountain.", sz: "高山的山頂上覆蓋著白雪。" },
+          { w: "river", e: "🏞️", zh: "河流", ph: "riv-er · /ˈrɪv.ər/", l: 1, s: "Clear water flows down the river.", sz: "清澈的溪水順著河流奔流。" },
+          { w: "ocean", e: "🌊", zh: "海洋", ph: "o-cean · /ˈoʊ.ʃən/", l: 2, s: "Whales and fish live in the ocean.", sz: "鯨魚和魚兒都住在海洋裡。" },
+          { w: "lake", e: "🛶", zh: "湖泊", ph: "lake · /leɪk/", l: 1, s: "We row a little boat on the lake.", sz: "我們在湖面上划小船。" },
+          { w: "island", e: "🏝️", zh: "島嶼", ph: "is-land · /ˈaɪ.lənd/", l: 2, s: "Palm trees grow on the sunny island.", sz: "陽光小島上長滿了棕櫚樹。" },
+          { w: "forest", e: "🌲", zh: "森林", ph: "for-est · /ˈfɔːr.ɪst/", l: 2, s: "Many deer and owls live in the forest.", sz: "許多鹿和貓頭鷹住在森林裡。" },
+          { w: "desert", e: "🏜️", zh: "沙漠", ph: "des-ert · /ˈdez.ərt/", l: 2, s: "Camels walk across the hot desert.", sz: "駱駝橫越炎熱的沙漠。" },
+          { w: "rock", e: "🪨", zh: "岩石", ph: "rock · /rɑːk/", l: 1, s: "I found a smooth round rock.", sz: "我找到一顆光滑的圓石頭。" },
+          { w: "sand", e: "🏖️", zh: "沙子", ph: "sand · /sænd/", l: 1, s: "We build a big castle with wet sand.", sz: "我們用濕沙子蓋了一座大城堡。" },
+          { w: "fire", e: "🔥", zh: "火", ph: "fire · /faɪər/", l: 1, s: "The camp fire keeps us warm.", sz: "營火讓我們保持溫暖。" },
+          { w: "earth", e: "🌍", zh: "地球", ph: "earth · /ɜːrθ/", l: 2, s: "Let us take good care of our Earth.", sz: "我們要好好愛護我們的地球。" },
+          { w: "volcano", e: "🌋", zh: "火山", ph: "vol-ca-no · /vɑːlˈkeɪ.noʊ/", l: 2, s: "A volcano sends hot lava up high.", sz: "火山會噴出滾燙的岩漿。" },
+          { w: "waterfall", e: "💦", zh: "瀑布", ph: "wa-ter-fall · /ˈwɔː.tər.fɔːl/", l: 2, s: "The tall waterfall splashes loudly.", sz: "高高的瀑布發出響亮的水花聲。" },
+          { w: "spring", e: "🌷", zh: "春天", ph: "spring · /sprɪŋ/", l: 1, s: "Pretty flowers bloom in spring.", sz: "美麗的花朵在春天盛開。" },
+          { w: "summer", e: "🌻", zh: "夏天", ph: "sum-mer · /ˈsʌm.ər/", l: 1, s: "We love swimming in sunny summer.", sz: "我們喜歡在陽光明媚的夏天游泳。" },
+          { w: "autumn", e: "🍁", zh: "秋天", ph: "au-tumn · /ˈɔː.təm/", l: 2, s: "Leaves turn red and orange in autumn.", sz: "樹葉在秋天變成紅色和橘色。" },
+          { w: "winter", e: "☃️", zh: "冬天", ph: "win-ter · /ˈwɪn.tər/", l: 1, s: "Wear a cozy coat in cold winter.", sz: "寒冷的冬天要穿暖和的外套。" }
+        ]
+      },
+      {
+        id: "family", nameZh: "家庭身體", nameEn: "Family", icon: "👨‍👩‍👧", blob: "#FFE4E6", accent: "#F43F5E",
+        words: [
+          { w: "mother", e: "👩", zh: "媽媽", ph: "moth-er · /ˈmʌð.ər/", l: 1, s: "My mother reads me bedtime stories.", sz: "媽媽會唸床邊故事給我聽。" },
+          { w: "father", e: "👨", zh: "爸爸", ph: "fa-ther · /ˈfɑː.ðər/", l: 1, s: "My father teaches me to ride a bike.", sz: "爸爸教我騎腳踏車。" },
+          { w: "sister", e: "👧", zh: "姊妹", ph: "sis-ter · /ˈsɪs.tər/", l: 1, s: "My sister likes to draw rainbows.", sz: "我的姊姊／妹妹喜歡畫彩虹。" },
+          { w: "brother", e: "👦", zh: "兄弟", ph: "broth-er · /ˈbrʌð.ər/", l: 1, s: "My brother plays soccer with me.", sz: "我的哥哥／弟弟跟我一起踢足球。" },
+          { w: "baby", e: "👶", zh: "寶寶", ph: "ba-by · /ˈbeɪ.bi/", l: 1, s: "The little baby giggles happily.", sz: "小寶寶開心地咯咯笑。" },
+          { w: "grandma", e: "👵", zh: "奶奶", ph: "grand-ma · /ˈɡræn.mɑː/", l: 1, s: "Grandma makes delicious apple pie.", sz: "奶奶會做超好吃的蘋果派。" },
+          { w: "grandpa", e: "👴", zh: "爺爺", ph: "grand-pa · /ˈɡræn.pɑː/", l: 1, s: "Grandpa grows tomatoes in his garden.", sz: "爺爺在花園裡種番茄。" },
+          { w: "uncle", e: "🧔", zh: "叔叔", ph: "un-cle · /ˈʌŋ.kəl/", l: 2, s: "My uncle tells really funny jokes.", sz: "我的叔叔／舅舅很會講笑話。" },
+          { w: "aunt", e: "👩‍🦰", zh: "阿姨", ph: "aunt · /ænt/", l: 2, s: "My aunt brought us sweet cookies.", sz: "阿姨帶了香甜的餅乾給我們。" },
+          { w: "cousin", e: "🧒", zh: "表親", ph: "cous-in · /ˈkʌz.ən/", l: 2, s: "My cousin visits us every holiday.", sz: "我的表親每個假期都會來拜訪我們。" },
+          { w: "family", e: "👨‍👩‍👧‍👦", zh: "家庭", ph: "fam-i-ly · /ˈfæm.əl.i/", l: 1, s: "I love spending time with my family.", sz: "我好喜歡跟家人在一起的時光。" },
+          { w: "friend", e: "🤝", zh: "朋友", ph: "friend · /frend/", l: 1, s: "A good friend shares toys kindly.", sz: "好朋友會親切地分享玩具。" },
+          { w: "head", e: "🗣️", zh: "頭", ph: "head · /hed/", l: 1, s: "Put a warm hat on your head.", sz: "把暖和的帽子戴在頭上。" },
+          { w: "hair", e: "💇", zh: "頭髮", ph: "hair · /her/", l: 1, s: "I comb my hair every morning.", sz: "我每天早上都會梳頭髮。" },
+          { w: "face", e: "😊", zh: "臉", ph: "face · /feɪs/", l: 1, s: "Wash your face with cool water.", sz: "用涼水洗洗臉吧。" },
+          { w: "eye", e: "👁️", zh: "眼睛", ph: "eye · /aɪ/", l: 1, s: "I see colorful birds with my eyes.", sz: "我用眼睛看見彩色的鳥兒。" },
+          { w: "ear", e: "👂", zh: "耳朵", ph: "ear · /ɪr/", l: 1, s: "I listen to music with my ears.", sz: "我用耳朵聆聽音樂。" },
+          { w: "nose", e: "👃", zh: "鼻子", ph: "nose · /noʊz/", l: 1, s: "I smell sweet flowers with my nose.", sz: "我用鼻子聞香甜的花香。" },
+          { w: "mouth", e: "👄", zh: "嘴巴", ph: "mouth · /maʊθ/", l: 1, s: "Open your mouth and say cheese!", sz: "張開嘴巴微笑說起司！" },
+          { w: "tooth", e: "🦷", zh: "牙齒", ph: "tooth · /tuːθ/", l: 1, s: "Brush every tooth before bedtime.", sz: "睡前要把每顆牙齒刷乾淨。" },
+          { w: "tongue", e: "👅", zh: "舌頭", ph: "tongue · /tʌŋ/", l: 2, s: "My tongue tastes sweet strawberries.", sz: "我的舌頭嚐得到甜甜的草莓。" },
+          { w: "neck", e: "🧣", zh: "脖子", ph: "neck · /nek/", l: 2, s: "Wrap a soft scarf around your neck.", sz: "把柔軟的圍巾圍在脖子上。" },
+          { w: "shoulder", e: "🤷", zh: "肩膀", ph: "shoul-der · /ˈʃoʊl.dər/", l: 2, s: "Touch your head and your shoulders!", sz: "摸摸你的頭和肩膀！" },
+          { w: "arm", e: "💪", zh: "手臂", ph: "arm · /ɑːrm/", l: 1, s: "Raise your arm to ask a question.", sz: "舉起手臂發問問題。" },
+          { w: "hand", e: "✋", zh: "手", ph: "hand · /hænd/", l: 1, s: "Wash your hands before eating.", sz: "吃飯前記得要洗手喔。" },
+          { w: "finger", e: "☝️", zh: "手指", ph: "fin-ger · /ˈfɪŋ.ɡər/", l: 1, s: "We have ten fingers to count with.", sz: "我們有十根手指可以數數。" },
+          { w: "belly", e: "🤰", zh: "肚子", ph: "bel-ly · /ˈbel.i/", l: 2, s: "My belly is full after dinner.", sz: "吃完晚餐我的肚子飽飽的。" },
+          { w: "back", e: "🎒", zh: "背部", ph: "back · /bæk/", l: 1, s: "I carry my backpack on my back.", sz: "我把書包背在背上。" },
+          { w: "leg", e: "🦵", zh: "腿", ph: "leg · /leɡ/", l: 1, s: "Strong legs help me run fast.", sz: "有力的雙腿幫我跑得很快。" },
+          { w: "knee", e: "🧎", zh: "膝蓋", ph: "knee · /niː/", l: 2, s: "Bend your knees when you jump.", sz: "跳起來的時候要彎曲膝蓋。" },
+          { w: "foot", e: "🦶", zh: "腳", ph: "foot · /fʊt/", l: 1, s: "Put socks on each warm foot.", sz: "幫每一隻腳穿上暖暖的襪子。" },
+          { w: "toe", e: "👣", zh: "腳趾", ph: "toe · /toʊ/", l: 2, s: "Wiggle your toes in the warm sand.", sz: "在溫暖的沙子裡動動你的腳趾。" }
+        ]
+      },
+      {
+        id: "school", nameZh: "學校玩具", nameEn: "School", icon: "🎒", blob: "#EDE9FE", accent: "#8B5CF6",
+        words: [
+          { w: "book", e: "📖", zh: "書本", ph: "book · /bʊk/", l: 1, s: "I read a fun picture book today.", sz: "我今天看了一本有趣的繪本。" },
+          { w: "pen", e: "🖊️", zh: "原子筆", ph: "pen · /pen/", l: 1, s: "The teacher writes with a blue pen.", sz: "老師用藍色原子筆寫字。" },
+          { w: "pencil", e: "✏️", zh: "鉛筆", ph: "pen-cil · /ˈpen.səl/", l: 1, s: "Sharpen your yellow pencil carefully.", sz: "小心地把黃色鉛筆削尖。" },
+          { w: "eraser", e: "🧼", zh: "橡皮擦", ph: "e-ra-ser · /ɪˈreɪ.sər/", l: 1, s: "Use an eraser to fix a mistake.", sz: "寫錯字時可以用橡皮擦擦掉。" },
+          { w: "ruler", e: "📏", zh: "尺", ph: "ru-ler · /ˈruː.lər/", l: 1, s: "Draw a straight line with a ruler.", sz: "用尺畫一條直直的線。" },
+          { w: "crayon", e: "🖍️", zh: "蠟筆", ph: "cray-on · /ˈkreɪ.ɑːn/", l: 1, s: "I color the sun with a yellow crayon.", sz: "我用黃色蠟筆幫太陽上色。" },
+          { w: "marker", e: "🖍️", zh: "彩色筆", ph: "mark-er · /ˈmɑːr.kər/", l: 2, s: "Put the cap back on your marker.", sz: "用完彩色筆要記得蓋上蓋子。" },
+          { w: "scissors", e: "✂️", zh: "剪刀", ph: "scis-sors · /ˈsɪz.ərz/", l: 2, s: "Cut the paper safely with scissors.", sz: "用安全剪刀小心剪紙。" },
+          { w: "glue", e: "🧴", zh: "膠水", ph: "glue · /ɡluː/", l: 1, s: "Stick the star onto the card with glue.", sz: "用膠水把星星貼在卡片上。" },
+          { w: "paper", e: "📄", zh: "紙", ph: "pa-per · /ˈpeɪ.pər/", l: 1, s: "Fold the paper into a paper plane.", sz: "把紙折成一架紙飛機。" },
+          { w: "notebook", e: "📓", zh: "筆記本", ph: "note-book · /ˈnoʊt.bʊk/", l: 2, s: "Write new English words in your notebook.", sz: "把新學的英文單字寫在筆記本裡。" },
+          { w: "backpack", e: "🎒", zh: "書包", ph: "back-pack · /ˈbæk.pæk/", l: 1, s: "Pack your books inside your backpack.", sz: "把課本收進你的書包裡。" },
+          { w: "desk", e: "🪑", zh: "書桌", ph: "desk · /desk/", l: 1, s: "Keep your school desk neat and clean.", sz: "保持你的書桌整齊乾淨。" },
+          { w: "chair", e: "🪑", zh: "椅子", ph: "chair · /tʃer/", l: 1, s: "Push in your chair when you stand up.", sz: "站起來時記得把椅子靠攏。" },
+          { w: "teacher", e: "👩‍🏫", zh: "老師", ph: "teach-er · /ˈtiː.tʃər/", l: 1, s: "Our kind teacher smiles every day.", sz: "親切的老師每天都笑咪咪的。" },
+          { w: "student", e: "🧑‍🎓", zh: "學生", ph: "stu-dent · /ˈstuː.dənt/", l: 2, s: "Every student raises a hand to answer.", sz: "每位學生都舉手回答問題。" },
+          { w: "classroom", e: "🏫", zh: "教室", ph: "class-room · /ˈklæs.ruːm/", l: 2, s: "Our classroom has bright alphabet posters.", sz: "我們的教室貼著亮麗的字母海報。" },
+          { w: "blackboard", e: "⬛", zh: "黑板", ph: "black-board · /ˈblæk.bɔːrd/", l: 2, s: "Look at the words on the blackboard.", sz: "看看黑板上寫的單字。" },
+          { w: "library", e: "📚", zh: "圖書館", ph: "li-brar-y · /ˈlaɪ.brer.i/", l: 2, s: "We whisper quietly inside the library.", sz: "我們在圖書館裡輕聲細語。" },
+          { w: "clock", e: "⏰", zh: "時鐘", ph: "clock · /klɑːk/", l: 1, s: "The clock says it is time for recess!", sz: "時鐘顯示下課時間到囉！" },
+          { w: "computer", e: "💻", zh: "電腦", ph: "com-pu-ter · /kəmˈpjuː.tər/", l: 2, s: "I learn English words on the computer.", sz: "我在電腦上學習英文單字。" },
+          { w: "paint", e: "🎨", zh: "顏料", ph: "paint · /peɪnt/", l: 1, s: "Dip your brush into the blue paint.", sz: "把畫筆沾一點藍色顏料。" },
+          { w: "brush", e: "🖌️", zh: "畫筆", ph: "brush · /brʌʃ/", l: 1, s: "Rinse your paint brush in clean water.", sz: "用清水把畫筆洗乾淨。" },
+          { w: "ball", e: "⚽", zh: "球", ph: "ball · /bɔːl/", l: 1, s: "Bounce the big red ball to me!", sz: "把這顆大紅球拍過來給我！" },
+          { w: "doll", e: "🪆", zh: "洋娃娃", ph: "doll · /dɑːl/", l: 1, s: "She made a pretty dress for her doll.", sz: "她幫洋娃娃做了一件漂亮洋裝。" },
+          { w: "robot", e: "🤖", zh: "機器人", ph: "ro-bot · /ˈroʊ.bɑːt/", l: 1, s: "The shiny toy robot can walk and beep.", sz: "亮晶晶的玩具機器人會走路還會嗶嗶叫。" },
+          { w: "teddy bear", e: "🧸", zh: "泰迪熊", ph: "ted-dy bear · /ˈted.i ber/", l: 2, s: "I hug my soft teddy bear at night.", sz: "晚上我會抱著軟綿綿的泰迪熊睡覺。" },
+          { w: "blocks", e: "🧱", zh: "積木", ph: "blocks · /blɑːks/", l: 1, s: "Let us build a tall tower with blocks.", sz: "我們用積木蓋一座高塔吧。" },
+          { w: "puzzle", e: "🧩", zh: "拼圖", ph: "puz-zle · /ˈpʌz.əl/", l: 2, s: "Find the missing piece of the puzzle.", sz: "找找看拼圖少的那一塊在哪裡。" },
+          { w: "kite", e: "🪁", zh: "風箏", ph: "kite · /kaɪt/", l: 1, s: "My colorful kite flies high in the wind.", sz: "我的彩色風箏隨風高高飛起。" },
+          { w: "balloon", e: "🎈", zh: "氣球", ph: "bal-loon · /bəˈluːn/", l: 1, s: "Hold tight to your floating red balloon!", sz: "抓緊你飄起來的紅氣球喔！" },
+          { w: "yo-yo", e: "🪀", zh: "溜溜球", ph: "yo-yo · /ˈjoʊ.joʊ/", l: 2, s: "Watch my yo-yo spin up and down.", sz: "看我的溜溜球上上下下旋轉。" }
+        ]
+      },
+      {
+        id: "actions", nameZh: "動作日常", nameEn: "Actions", icon: "🤸", blob: "#CCFBF1", accent: "#14B8A6",
+        words: [
+          { w: "run", e: "🏃", zh: "跑", ph: "run · /rʌn/", l: 1, s: "I can run very fast on the grass.", sz: "我在草地上可以跑得很快。" },
+          { w: "walk", e: "🚶", zh: "走", ph: "walk · /wɔːk/", l: 1, s: "We walk to school together.", sz: "我們一起走路去上學。" },
+          { w: "jump", e: "🦘", zh: "跳", ph: "jump · /dʒʌmp/", l: 1, s: "Can you jump as high as a frog?", sz: "你能跳得像青蛙一樣高嗎？" },
+          { w: "swim", e: "🏊", zh: "游泳", ph: "swim · /swɪm/", l: 1, s: "Fish swim happily in the cool pool.", sz: "魚兒在涼爽的水池裡開心游泳。" },
+          { w: "fly", e: "🕊️", zh: "飛", ph: "fly · /flaɪ/", l: 1, s: "Little birds spread their wings and fly.", sz: "小鳥展開翅膀飛翔。" },
+          { w: "dance", e: "💃", zh: "跳舞", ph: "dance · /dæns/", l: 1, s: "Let us dance to the happy music!", sz: "我們跟著開心的音樂一起跳舞吧！" },
+          { w: "sing", e: "🎤", zh: "唱歌", ph: "sing · /sɪŋ/", l: 1, s: "We sing the ABC song together.", sz: "我們一起唱 ABC 字母歌。" },
+          { w: "read", e: "📖", zh: "閱讀", ph: "read · /riːd/", l: 1, s: "I read a fun story every evening.", sz: "我每天晚上都會閱讀有趣的故事。" },
+          { w: "write", e: "✍️", zh: "寫字", ph: "write · /raɪt/", l: 1, s: "Write your name neatly on the paper.", sz: "在紙上工整地寫下你的名字。" },
+          { w: "draw", e: "🎨", zh: "畫畫", ph: "draw · /drɔː/", l: 1, s: "I love to draw cute cats and stars.", sz: "我喜歡畫可愛的小貓和星星。" },
+          { w: "eat", e: "🍽️", zh: "吃", ph: "eat · /iːt/", l: 1, s: "Eat your veggies to stay strong.", sz: "多吃蔬菜才能保持強壯喔。" },
+          { w: "drink", e: "🥤", zh: "喝", ph: "drink · /drɪŋk/", l: 1, s: "Remember to drink plenty of water.", sz: "記得要多喝白開水。" },
+          { w: "sleep", e: "😴", zh: "睡覺", ph: "sleep · /sliːp/", l: 1, s: "Good night! Time to sleep tight.", sz: "晚安！該乖乖睡覺囉。" },
+          { w: "wake up", e: "⏰", zh: "起床", ph: "wake up · /weɪk ʌp/", l: 2, s: "Good morning! Wake up and stretch.", sz: "早安！起床伸個懶腰吧。" },
+          { w: "wash", e: "🧼", zh: "洗", ph: "wash · /wɑːʃ/", l: 1, s: "Wash your hands with bubbly soap.", sz: "用泡泡肥皂把雙手洗乾淨。" },
+          { w: "brush", e: "🪥", zh: "刷", ph: "brush · /brʌʃ/", l: 1, s: "I brush my teeth twice a day.", sz: "我每天刷牙兩次。" },
+          { w: "play", e: "🎮", zh: "玩耍", ph: "play · /pleɪ/", l: 1, s: "May I play with you on the swings?", sz: "我可以跟你一起玩盪鞦韆嗎？" },
+          { w: "laugh", e: "😂", zh: "大笑", ph: "laugh · /læf/", l: 1, s: "The silly clown makes everyone laugh.", sz: "逗趣的小丑讓大家都哈哈大笑。" },
+          { w: "smile", e: "😄", zh: "微笑", ph: "smile · /smaɪl/", l: 1, s: "A warm smile brightens the whole day.", sz: "溫暖的微笑能點亮一整天。" },
+          { w: "cry", e: "😢", zh: "哭", ph: "cry · /kraɪ/", l: 1, s: "Do not cry, I am here to help you.", sz: "別哭，我在這裡幫你喔。" },
+          { w: "clap", e: "👏", zh: "拍手", ph: "clap · /klæp/", l: 1, s: "If you are happy, clap your hands!", sz: "如果你開心，就拍拍手吧！" },
+          { w: "hug", e: "🤗", zh: "擁抱", ph: "hug · /hʌɡ/", l: 1, s: "Give Mom and Dad a big warm hug.", sz: "給爸爸媽媽一個大大的擁抱。" },
+          { w: "listen", e: "🎧", zh: "聽", ph: "lis-ten · /ˈlɪs.ən/", l: 2, s: "Listen closely to the bird singing.", sz: "仔細聽小鳥在唱歌的聲音。" },
+          { w: "look", e: "👀", zh: "看", ph: "look · /lʊk/", l: 1, s: "Look at the big bright rainbow!", sz: "快看那道又大又亮的彩虹！" },
+          { w: "open", e: "📂", zh: "打開", ph: "o-pen · /ˈoʊ.pən/", l: 1, s: "Please open the window for fresh air.", sz: "請打開窗戶讓新鮮空氣進來。" },
+          { w: "close", e: "🚪", zh: "關閉", ph: "close · /kloʊz/", l: 1, s: "Close the door gently behind you.", sz: "進來後輕輕把門關上。" },
+          { w: "sit", e: "🪑", zh: "坐下", ph: "sit · /sɪt/", l: 1, s: "Please sit down on the cozy rug.", sz: "請坐在舒服的地毯上。" },
+          { w: "stand", e: "🧍", zh: "站立", ph: "stand · /stænd/", l: 1, s: "Stand up tall and stretch your arms.", sz: "站直身體，把手向上伸展。" },
+          { w: "climb", e: "🧗", zh: "爬", ph: "climb · /klaɪm/", l: 2, s: "Monkeys climb up the tall tree easily.", sz: "猴子能輕鬆地爬上高樹。" },
+          { w: "kick", e: "⚽", zh: "踢", ph: "kick · /kɪk/", l: 1, s: "Kick the soccer ball into the goal!", sz: "把足球踢進球門裡吧！" },
+          { w: "throw", e: "⚾", zh: "丟", ph: "throw · /θroʊ/", l: 2, s: "Throw the soft ball gently to me.", sz: "輕輕地把軟球丟給我。" },
+          { w: "catch", e: "🧤", zh: "接住", ph: "catch · /kætʃ/", l: 2, s: "Ready? Watch me catch the ball!", sz: "準備好了嗎？看我接住這顆球！" }
+        ]
+      },
+      {
+        id: "clothes", nameZh: "衣物居家", nameEn: "Home", icon: "👕", blob: "#E0E7FF", accent: "#6366F1",
+        words: [
+          { w: "shirt", e: "👕", zh: "上衣", ph: "shirt · /ʃɜːrt/", l: 1, s: "I wear a clean blue shirt today.", sz: "我今天穿一件乾淨的藍色上衣。" },
+          { w: "pants", e: "👖", zh: "長褲", ph: "pants · /pænts/", l: 1, s: "These comfy pants have deep pockets.", sz: "這件舒服的長褲有深深的口袋。" },
+          { w: "dress", e: "👗", zh: "洋裝", ph: "dress · /dres/", l: 1, s: "She twirls in her yellow flower dress.", sz: "她穿著黃色碎花洋裝轉圈圈。" },
+          { w: "skirt", e: "🩰", zh: "裙子", ph: "skirt · /skɜːrt/", l: 1, s: "The pink skirt dances in the breeze.", sz: "粉紅裙子在微風中飄動。" },
+          { w: "coat", e: "🧥", zh: "外套", ph: "coat · /koʊt/", l: 1, s: "Zip up your warm coat outside.", sz: "出門要把暖和的外套拉鍊拉上。" },
+          { w: "sweater", e: "🧶", zh: "毛衣", ph: "sweat-er · /ˈswet.ər/", l: 2, s: "Grandma knitted me a cozy sweater.", sz: "奶奶幫我織了一件暖呼呼的毛衣。" },
+          { w: "hat", e: "🧢", zh: "帽子", ph: "hat · /hæt/", l: 1, s: "Wear a sun hat at the beach.", sz: "去海邊要戴遮陽帽。" },
+          { w: "shoes", e: "👟", zh: "鞋子", ph: "shoes · /ʃuːz/", l: 1, s: "Tie your shoes before you run.", sz: "跑步前要把鞋帶綁好。" },
+          { w: "socks", e: "🧦", zh: "襪子", ph: "socks · /sɑːks/", l: 1, s: "I love wearing funny striped socks.", sz: "我喜歡穿可愛的條紋襪子。" },
+          { w: "boots", e: "🥾", zh: "靴子", ph: "boots · /buːts/", l: 2, s: "Yellow rain boots keep my feet dry.", sz: "黃色雨靴讓我的腳保持乾爽。" },
+          { w: "gloves", e: "🧤", zh: "手套", ph: "gloves · /ɡlʌvz/", l: 2, s: "Warm gloves protect my fingers from snow.", sz: "暖手套保護我的手指不怕雪。" },
+          { w: "scarf", e: "🧣", zh: "圍巾", ph: "scarf · /skɑːrf/", l: 2, s: "This red scarf feels soft and warm.", sz: "這條紅圍巾摸起來又軟又暖。" },
+          { w: "glasses", e: "👓", zh: "眼鏡", ph: "glass-es · /ˈɡlæs.ɪz/", l: 2, s: "Dad wears glasses to read the paper.", sz: "爸爸戴著眼鏡看報紙。" },
+          { w: "pajamas", e: "🛌", zh: "睡衣", ph: "pa-ja-mas · /pəˈdʒɑː.məz/", l: 2, s: "Put on your star pajamas for bed.", sz: "穿上星星睡衣準備睡覺吧。" },
+          { w: "umbrella", e: "☂️", zh: "雨傘", ph: "um-brel-la · /ʌmˈbrel.ə/", l: 2, s: "Open your colorful umbrella when it rains.", sz: "下雨時撐開你的彩色雨傘。" },
+          { w: "watch", e: "⌚", zh: "手錶", ph: "watch · /wɑːtʃ/", l: 1, s: "I check the time on my new watch.", sz: "我用新手錶看現在幾點。" },
+          { w: "bed", e: "🛏️", zh: "床", ph: "bed · /bed/", l: 1, s: "I make my bed every morning.", sz: "我每天早上都會整理床鋪。" },
+          { w: "pillow", e: "☁️", zh: "枕頭", ph: "pil-low · /ˈpɪl.oʊ/", l: 2, s: "My fluffy pillow feels like a cloud.", sz: "我蓬鬆的枕頭像雲朵一樣柔軟。" },
+          { w: "blanket", e: "🛋️", zh: "棉被", ph: "blan-ket · /ˈblæŋ.kɪt/", l: 2, s: "Pull the soft blanket over your feet.", sz: "把柔軟的棉被蓋到腳上。" },
+          { w: "sofa", e: "🛋️", zh: "沙發", ph: "so-fa · /ˈsoʊ.fə/", l: 1, s: "Our family watches movies on the sofa.", sz: "我們全家一起坐在沙發上看電影。" },
+          { w: "table", e: "🪵", zh: "餐桌", ph: "ta-ble · /ˈteɪ.bəl/", l: 1, s: "Help set the plates on the table.", sz: "幫忙把盤子擺到餐桌上吧。" },
+          { w: "lamp", e: "💡", zh: "檯燈", ph: "lamp · /læmp/", l: 1, s: "Turn on the lamp to read clearly.", sz: "打開檯燈才能看清楚字喔。" },
+          { w: "door", e: "🚪", zh: "門", ph: "door · /dɔːr/", l: 1, s: "Knock on the door before coming in.", sz: "進門之前要記得敲門。" },
+          { w: "window", e: "🪟", zh: "窗戶", ph: "win-dow · /ˈwɪn.doʊ/", l: 1, s: "Sunlight shines through the clean window.", sz: "陽光透過乾淨的窗戶照進來。" },
+          { w: "kitchen", e: "🍳", zh: "廚房", ph: "kitch-en · /ˈkɪtʃ.ɪn/", l: 2, s: "Yummy smells come from the kitchen.", sz: "廚房裡飄出香噴噴的味道。" },
+          { w: "bathroom", e: "🛁", zh: "浴室", ph: "bath-room · /ˈbæθ.ruːm/", l: 2, s: "Rubber ducks float in the bathroom tub.", sz: "黃色小鴨漂浮在浴室浴缸裡。" },
+          { w: "cup", e: "☕", zh: "杯子", ph: "cup · /kʌp/", l: 1, s: "Hold your cup carefully with two hands.", sz: "用雙手小心捧好你的杯子。" },
+          { w: "spoon", e: "🥄", zh: "湯匙", ph: "spoon · /spuːn/", l: 1, s: "Eat your warm soup with a spoon.", sz: "用湯匙喝熱呼呼的湯。" },
+          { w: "fork", e: "🍴", zh: "叉子", ph: "fork · /fɔːrk/", l: 1, s: "Pick up the strawberry with a fork.", sz: "用叉子叉起草莓吃。" },
+          { w: "plate", e: "🍽️", zh: "盤子", ph: "plate · /pleɪt/", l: 1, s: "My plate is full of colorful food.", sz: "我的盤子裡裝滿了五顏六色的食物。" },
+          { w: "towel", e: "🧻", zh: "毛巾", ph: "tow-el · /ˈtaʊ.əl/", l: 2, s: "Dry your hands on the soft towel.", sz: "用柔軟的毛巾把手擦乾。" },
+          { w: "key", e: "🔑", zh: "鑰匙", ph: "key · /kiː/", l: 1, s: "This shiny key opens our front door.", sz: "這把亮亮的鑰匙可以打開我們家大門。" }
+        ]
+      }
+    ];
+
+    const ALL_WORDS = [];
+    CATEGORIES.forEach((cat) => {
+      cat.words.forEach((item, idx) => {
+        item.id = `${cat.id}_${idx}`;
+        item.catId = cat.id;
+        ALL_WORDS.push(item);
+      });
+    });
+
+    const STICKERS = [
+      { id: "s1", icon: "🐰", bg: "#FFE4EC", name: "兔兔見面禮", desc: "收集第 1 顆星星", check: (p) => p.stars >= 1 },
+      { id: "s2", icon: "🌟", bg: "#FFF3C4", name: "閃亮小星星", desc: "累積 5 顆星星", check: (p) => p.stars >= 5 },
+      { id: "s3", icon: "🐻", bg: "#FFE8D6", name: "小熊好朋友", desc: "學會 5 個英文單字", check: (p) => p.learned.length >= 5 },
+      { id: "s4", icon: "✍️", bg: "#F3EDFF", name: "小小書法家", desc: "完成 5 個字母手寫", check: (p) => p.writtenLetters.length >= 5 },
+      { id: "s5", icon: "🐝", bg: "#FEF0C7", name: "拼字小蜜蜂", desc: "拼對 5 個英文單字", check: (p) => p.spellsCorrect >= 5 },
+      { id: "s6", icon: "🎯", bg: "#E0F2FE", name: "小耳朵達人", desc: "完成 1 次聽音找圖", check: (p) => p.quizWins >= 1 },
+      { id: "s7", icon: "🃏", bg: "#EDE9FE", name: "記憶小天才", desc: "完成 1 次聲音翻翻樂", check: (p) => p.memoryWins >= 1 },
+      { id: "s8", icon: "🔤", bg: "#DCFCE7", name: "ABC 滿貫王", desc: "寫完 26 個英文字母", check: (p) => p.writtenLetters.length >= 26 },
+      { id: "s9", icon: "🚀", bg: "#FFE4D6", name: "小小太空人", desc: "累積 25 顆星星", check: (p) => p.stars >= 25 },
+      { id: "s10", icon: "👑", bg: "#FFE4E6", name: "繪本小博士", desc: "學會任一主題全部 32 字", check: (p) => CATEGORIES.some((c) => c.words.every((w) => p.learned.includes(w.id))) }
+    ];
+
+    const CRAYONS = [
+      { name: "珊瑚粉", hex: "#FF5D8F" },
+      { name: "暖橘色", hex: "#FF7B29" },
+      { name: "森林綠", hex: "#20B87A" },
+      { name: "天空藍", hex: "#2E9BFF" },
+      { name: "葡萄紫", hex: "#8B5CF6" },
+      { name: "可可棕", hex: "#4A3728" }
+    ];
+
+    // =========================================================================
+    // 4. STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORE_KEY = "nikoniko_english_v2";
+    const defaultProg = {
+      stars: 2,
+      learned: [],
+      writtenLetters: [],
+      quizWins: 0,
+      spellsCorrect: 0,
+      memoryWins: 0,
+      sfx: true,
+      accent: "en-US",
+      parentMode: true,
+      largeText: false
+    };
+
+    function loadProg() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        return raw ? { ...defaultProg, ...JSON.parse(raw) } : { ...defaultProg };
+      } catch {
+        return { ...defaultProg };
+      }
+    }
+    function saveProg() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state.prog)); } catch {}
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const state = {
+      prog: loadProg(),
+      mode: "book", // book | write | quiz | spell | memory | stickers
+      catId: "animals",
+      bookFilter: "all", // all | 1 | 2 | todo
+      dailyWords: [],
+      search: "",
+      selectedWordId: "animals_0",
+      autoPlaying: false,
+      autoMode: null, // null | "word" | "both"
+      autoLoop: true,
+      autoSlow: false,
+      autoRunId: 0,
+      autoTimer: null,
+      autoGuardTimer: null,
+      // Handwriting
+      writeMode: "upper", // upper | lower | word
+      writeLetterIdx: 0, // 0..25
+      writeWordId: "animals_0",
+      crayonColor: "#FF5D8F",
+      brushSize: 13,
+      showGhost: true,
+      userStrokes: [], // Array of { color, size, pts: [{x,y}] }
+      isDrawing: false,
+      demoRaf: null,
+      // Quiz
+      quizList: [], quizIdx: 0, quizScore: 0, quizStreak: 0, quizLocked: false,
+      // Spelling
+      spellDeck: [], spellIdx: 0, spellWord: null, spellTiles: [], spellEntered: [], spellDone: false,
+      // Memory
+      memCards: [], memOpen: [], memMatched: new Set(), memMoves: 0, memLocked: false
+    };
+
+    function pickDailyFive() {
+      state.dailyWords = shuffle(CATEGORIES).slice(0, 5).map((c) => c.words[Math.floor(Math.random() * c.words.length)]);
+    }
+    pickDailyFive();
+
+    // =========================================================================
+    // 5. WEB SPEECH & WEB AUDIO SFX
+    // =========================================================================
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (C) audioCtx = new C();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(freq, dur, type = "sine", vol = 0.13, delay = 0) {
+      if (!state.prog.sfx) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    }
+    const sfx = {
+      pop: () => tone(560, 0.08, "sine", 0.11),
+      flip: () => { tone(420, 0.07, "triangle", 0.1); tone(600, 0.08, "triangle", 0.09, 0.05); },
+      good: () => {
+        tone(523.25, 0.11, "triangle", 0.13, 0);
+        tone(659.25, 0.11, "triangle", 0.13, 0.09);
+        tone(783.99, 0.22, "triangle", 0.15, 0.18);
+      },
+      oops: () => { tone(270, 0.13, "sine", 0.11, 0); tone(220, 0.16, "sine", 0.11, 0.11); },
+      win: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.2, "triangle", 0.14, i * 0.09))
+    };
+
+    let voices = [];
+    function loadVoices() {
+      if ("speechSynthesis" in window) voices = window.speechSynthesis.getVoices() || [];
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speak(text, slow = false, onEnd = null) {
+      if (!("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const lang = state.prog.accent || "en-US";
+        u.lang = lang;
+        u.rate = slow ? 0.6 : 0.9;
+        u.pitch = 1.06;
+        if (!voices.length) loadVoices();
+        const v =
+          voices.find((x) => x.lang === lang && /Samantha|Google US English|Google UK English|Daniel|Karen/i.test(x.name)) ||
+          voices.find((x) => x.lang === lang) ||
+          voices.find((x) => x.lang.startsWith("en"));
+        if (v) u.voice = v;
+        if (onEnd) u.onend = onEnd;
+        window.speechSynthesis.speak(u);
+      } catch {
+        if (onEnd) onEnd();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-container");
+      box.innerHTML = `<div class="anim-bounce px-4 py-2 rounded-full bg-[#3A302A] text-white text-xs sm:text-sm font-extrabold shadow-lg">${msg}</div>`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.innerHTML = ""; }, 2100);
+    }
+
+    function burstConfetti(n = 26) {
+      const layer = document.getElementById("confetti-layer");
+      const palette = ["#FF5D8F", "#FF7B29", "#FFB800", "#20B87A", "#2E9BFF", "#A855F7"];
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement("div");
+        d.className = "confetti-piece";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = palette[i % palette.length];
+        d.style.animationDelay = Math.random() * 0.3 + "s";
+        d.style.animationDuration = 1.3 + Math.random() * 0.8 + "s";
+        layer.appendChild(d);
+        setTimeout(() => d.remove(), 2200);
+      }
+    }
+
+    // =========================================================================
+    // 6. HELPERS & RENDER HEADER / NAVIGATION
+    // =========================================================================
+    function getCatById(id) {
+      return CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
+    }
+
+    function getCurrentWordList() {
+      const q = state.search.trim().toLowerCase();
+      let base = q ? ALL_WORDS : (state.catId === "daily" ? state.dailyWords : getCatById(state.catId).words);
+      return base.filter((item) => {
+        if (q && !item.w.toLowerCase().includes(q) && !item.zh.toLowerCase().includes(q) && !item.ph.toLowerCase().includes(q)) return false;
+        if (state.bookFilter === "1" && item.l !== 1) return false;
+        if (state.bookFilter === "2" && item.l !== 2) return false;
+        if (state.bookFilter === "todo" && state.prog.learned.includes(item.id)) return false;
+        return true;
+      });
+    }
+
+    function getSelectedWord() {
+      const list = getCurrentWordList();
+      const found = list.find((w) => w.id === state.selectedWordId);
+      if (found) return found;
+      if (list.length > 0) {
+        state.selectedWordId = list[0].id;
+        return list[0];
+      }
+      return ALL_WORDS[0];
+    }
+
+    function parsePhonicsParts(item) {
+      const [sylStr, ipaStr] = item.ph.split(" · ");
+      const ipa = ipaStr || "";
+      const syllables = sylStr.split(/[-\s]+/).filter(Boolean);
+      let stressIdx = 0;
+      const ipaCore = ipa.replace(/\//g, "");
+      if (syllables.length > 1 && ipaCore.includes("ˈ")) {
+        const beforeStress = ipaCore.split("ˈ")[0];
+        const dotsBefore = (beforeStress.match(/[.\s]/g) || []).length;
+        stressIdx = Math.min(dotsBefore, syllables.length - 1);
+      }
+      return { syllables, ipa, stressIdx };
+    }
+
+    function buildStressDiagram(syllables, stressIdx) {
+      const count = Math.max(1, Math.min(syllables.length, 4));
+      const w = 18 + (count - 1) * 20;
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const x = 9 + i * 20;
+        const isHigh = count === 1 ? true : i === stressIdx;
+        pts.push({ x, y: isHigh ? 8 : 20, isHigh });
+      }
+      const poly = pts.map((p) => `${p.x},${p.y}`).join(" ");
+      const circles = pts.map((p) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="${p.isHigh ? 4.2 : 3.4}" fill="${p.isHigh ? "#FF5D8F" : "#9BA3AF"}"/>`
+      ).join("");
+      const svg = `<svg width="${w}" height="28" viewBox="0 0 ${w} 28" aria-hidden="true">
+        ${count > 1 ? `<polyline points="${poly}" fill="none" stroke="#FF7B9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+        ${circles}
+      </svg>`;
+      return { svg, label: count === 1 ? "單音節" : `重音第 ${stressIdx + 1} 音節` };
+    }
+
+    function renderIllustrationHTML(item, size = "hero") {
+      if (size === "hero" && KAWAII_SVGS[item.w]) return KAWAII_SVGS[item.w];
+      const cat = getCatById(item.catId);
+      if (size === "hero") {
+        return `<div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full flex items-center justify-center" style="background:${cat.blob}">
+          <span class="text-8xl sm:text-[96px] leading-none">${item.e}</span>
+        </div>`;
+      }
+      return `<span class="text-4xl sm:text-5xl leading-none">${item.e}</span>`;
+    }
+
+    function renderHeader() {
+      document.body.classList.toggle("large-text", !!state.prog.largeText);
+      document.getElementById("header-stars").textContent = state.prog.stars;
+      document.getElementById("footer-total").textContent = ALL_WORDS.length;
+      document.getElementById("parent-label").textContent = state.prog.parentMode ? "家長陪伴中" : "寶寶模式";
+      document.getElementById("sfx-icon").textContent = state.prog.sfx ? "🔔" : "🔕";
+
+      const ltBtn = document.getElementById("btn-large-text");
+      ltBtn.style.background = state.prog.largeText ? "#FFF3C4" : "#FFFFFF";
+      ltBtn.style.borderColor = state.prog.largeText ? "#F4C547" : "#EAE0CE";
+
+      const isUS = state.prog.accent === "en-US";
+      document.getElementById("accent-flag").textContent = isUS ? "🇺🇸" : "🇬🇧";
+      document.getElementById("accent-text").textContent = isUS ? "美式" : "英式";
+
+      document.getElementById("search-bar-wrap").classList.toggle("hidden", !(state.mode === "book" && state.prog.parentMode));
+      const hideCats = state.mode === "stickers" || (state.mode === "write" && state.writeMode !== "word");
+      document.getElementById("category-strip-wrap").classList.toggle("hidden", hideCats);
+    }
+
+    function renderModeTabs() {
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        const active = btn.dataset.mode === state.mode;
+        if (active) {
+          btn.className = "mode-tab pill-pink rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer";
+          btn.querySelectorAll("div > div").forEach((d, idx) => {
+            d.className = idx === 0 ? "text-sm font-black text-white" : "text-[10px] font-bold text-white/85";
+          });
+        } else {
+          btn.className = "mode-tab pill-white rounded-2xl px-3 py-2.5 flex items-center justify-center gap-2 cursor-pointer";
+          btn.querySelectorAll("div > div").forEach((d, idx) => {
+            d.className = idx === 0 ? "text-sm font-black text-[#3A302A]" : "text-[10px] font-bold text-[#95877A]";
+          });
+        }
+      });
+
+      ["book", "write", "quiz", "spell", "memory", "stickers"].forEach((m) => {
+        document.getElementById(`view-${m}`).classList.toggle("hidden", state.mode !== m);
+      });
+      renderHeader();
+    }
+
+    function renderCategoryRibbon() {
+      const wrap = document.getElementById("category-ribbon");
+      const pills = [
+        { id: "daily", icon: "✨", nameZh: "今日 5 個", nameEn: "Today's 5" },
+        ...CATEGORIES.map((c) => ({ id: c.id, icon: c.icon, nameZh: c.nameZh, nameEn: c.nameEn }))
+      ];
+      wrap.innerHTML = pills.map((p) => {
+        const active = state.catId === p.id && !state.search.trim();
+        return `
+          <button type="button" data-cat-id="${p.id}"
+            class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer ${
+              active ? "pill-orange" : "pill-white text-[#4D3F35]"
+            }">
+            <span class="text-base leading-none">${p.icon}</span>
+            <span>${p.nameZh}</span>
+            <span class="text-[11px] font-bold ${active ? "text-white/90" : "text-[#9A8C7E]"}">${p.nameEn}</span>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopAutoPlay();
+          sfx.pop();
+          state.catId = btn.dataset.catId;
+          state.search = "";
+          document.getElementById("search-input").value = "";
+          const list = getCurrentWordList();
+          if (list.length) {
+            state.selectedWordId = list[0].id;
+            state.writeWordId = list[0].id;
+          }
+          renderCategoryRibbon();
+          onViewChange();
+        });
+      });
+    }
+
+    function renderBookFilters() {
+      document.querySelectorAll(".book-filter").forEach((btn) => {
+        const active = btn.dataset.bf === state.bookFilter;
+        btn.className = active
+          ? "book-filter px-2.5 py-1 rounded-full text-xs font-black cursor-pointer bg-[#FF7B29] text-white"
+          : "book-filter px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer text-[#7D7063] hover:text-[#3A302A]";
+      });
+    }
+
+    // =========================================================================
+    // 7. VIEW 1: 📖 繪本圖鑑 + ONE-CLICK LOOP SLIDESHOW (WORD ONLY / WORD+SENTENCE)
+    // =========================================================================
+    function clearReadingHighlights() {
+      const wordEl = document.getElementById("hero-word");
+      const sentBox = document.getElementById("hero-sentence-box");
+      if (wordEl) wordEl.style.color = "";
+      if (sentBox) sentBox.classList.remove("ring-2", "ring-[#2E9BFF]", "bg-[#E6F3FF]");
+    }
+
+    function renderAutoPlayUI() {
+      const wordBtn = document.getElementById("btn-loop-word");
+      const bothBtn = document.getElementById("btn-loop-both");
+      const loopBtn = document.getElementById("btn-loop-toggle");
+      const slowBtn = document.getElementById("btn-loop-slow");
+      const stopBtn = document.getElementById("btn-loop-stop");
+      const statusEl = document.getElementById("autoplay-status");
+
+      const playingWord = state.autoPlaying && state.autoMode === "word";
+      const playingBoth = state.autoPlaying && state.autoMode === "both";
+
+      wordBtn.innerHTML = playingWord
+        ? `<span>⏸️</span><span>單字輪播中</span>`
+        : `<span>🔊</span><span>只播單字</span>`;
+      wordBtn.classList.toggle("ring-3", playingWord);
+      wordBtn.classList.toggle("ring-[#FF5D8F]/35", playingWord);
+
+      bothBtn.innerHTML = playingBoth
+        ? `<span>⏸️</span><span>單字＋例句中</span>`
+        : `<span>💬</span><span>單字＋例句</span>`;
+      bothBtn.classList.toggle("ring-3", playingBoth);
+      bothBtn.classList.toggle("ring-[#2E9BFF]/35", playingBoth);
+
+      document.getElementById("loop-toggle-label").textContent = state.autoLoop ? "循環開" : "單輪播";
+      loopBtn.className = state.autoLoop
+        ? "pill-gold px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1 cursor-pointer"
+        : "pill-white px-3 py-2 rounded-2xl text-xs font-extrabold text-[#7D7063] flex items-center gap-1 cursor-pointer";
+
+      document.getElementById("loop-slow-label").textContent = state.autoSlow ? "慢速中" : "正常速";
+      slowBtn.className = state.autoSlow
+        ? "pill-green px-3 py-2 rounded-2xl text-xs font-black flex items-center gap-1 cursor-pointer"
+        : "pill-white px-3 py-2 rounded-2xl text-xs font-extrabold text-[#4D3F35] flex items-center gap-1 cursor-pointer";
+
+      stopBtn.classList.toggle("hidden", !state.autoPlaying);
+
+      if (state.autoPlaying) {
+        const modeTxt = state.autoMode === "both" ? "單字＋例句" : "只播單字";
+        const loopTxt = state.autoLoop ? "循環播放中" : "單輪播放中";
+        statusEl.textContent = `🔴 ${modeTxt} · ${loopTxt}`;
+        statusEl.className = "px-2.5 py-0.5 rounded-full bg-[#FFE4EC] border border-[#FFC2D4] text-[11px] font-black text-[#D9386B]";
+      } else {
+        statusEl.textContent = "點右邊一鍵開始聽";
+        statusEl.className = "px-2.5 py-0.5 rounded-full bg-[#FAF5EC] border border-[#EAE0CE] text-[11px] font-extrabold text-[#8A7D70]";
+      }
+    }
+
+    function stopAutoPlay(cancelSpeech = false) {
+      state.autoRunId++;
+      state.autoPlaying = false;
+      state.autoMode = null;
+      clearTimeout(state.autoTimer);
+      clearTimeout(state.autoGuardTimer);
+      clearReadingHighlights();
+      if (cancelSpeech && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+      renderAutoPlayUI();
+    }
+
+    function speakGuarded(text, slow, runId, onDone) {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(state.autoGuardTimer);
+        if (runId !== state.autoRunId || !state.autoPlaying) return;
+        onDone();
+      };
+
+      const maxWait = Math.max(2000, text.length * (slow ? 145 : 95) + 1800);
+      clearTimeout(state.autoGuardTimer);
+      state.autoGuardTimer = setTimeout(finish, maxWait);
+
+      if (!("speechSynthesis" in window)) {
+        state.autoTimer = setTimeout(finish, 1400);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const lang = state.prog.accent || "en-US";
+        u.lang = lang;
+        u.rate = slow ? 0.6 : 0.9;
+        u.pitch = 1.06;
+        if (!voices.length) loadVoices();
+        const v =
+          voices.find((x) => x.lang === lang && /Samantha|Google US English|Google UK English|Daniel|Karen/i.test(x.name)) ||
+          voices.find((x) => x.lang === lang) ||
+          voices.find((x) => x.lang.startsWith("en"));
+        if (v) u.voice = v;
+        u.onend = finish;
+        u.onerror = finish;
+        window.speechSynthesis.speak(u);
+      } catch {
+        state.autoTimer = setTimeout(finish, 1200);
+      }
+    }
+
+    function advanceAutoPlay(runId) {
+      if (runId !== state.autoRunId || !state.autoPlaying || state.mode !== "book") return;
+      const list = getCurrentWordList();
+      if (!list.length) {
+        stopAutoPlay(true);
+        return;
+      }
+      const idx = list.findIndex((w) => w.id === state.selectedWordId);
+      const isLast = idx >= list.length - 1;
+      if (isLast && !state.autoLoop) {
+        stopAutoPlay(false);
+        sfx.win();
+        showToast("🎉 本主題單字輪播完成囉！");
+        return;
+      }
+      state.selectedWordId = list[(idx + 1) % list.length].id;
+      renderBookView(false);
+      runAutoPlayStep(runId);
+    }
+
+    function runAutoPlayStep(runId) {
+      if (runId !== state.autoRunId || !state.autoPlaying || state.mode !== "book") return;
+      const list = getCurrentWordList();
+      if (!list.length) {
+        stopAutoPlay(true);
+        return;
+      }
+      const item = getSelectedWord();
+      clearReadingHighlights();
+      bounceHeroIllust();
+
+      const wordEl = document.getElementById("hero-word");
+      const sentBox = document.getElementById("hero-sentence-box");
+      if (wordEl) wordEl.style.color = "#FF5D8F";
+
+      // Step 1: Speak the word
+      speakGuarded(item.w, state.autoSlow, runId, () => {
+        if (state.autoMode === "word") {
+          const pauseMs = state.autoSlow ? 1300 : 1000;
+          state.autoTimer = setTimeout(() => advanceAutoPlay(runId), pauseMs);
+        } else {
+          // Step 2 (Word + Sentence mode): Pause briefly, highlight sentence box, speak example sentence
+          state.autoTimer = setTimeout(() => {
+            if (runId !== state.autoRunId || !state.autoPlaying) return;
+            if (wordEl) wordEl.style.color = "";
+            if (sentBox) sentBox.classList.add("ring-2", "ring-[#2E9BFF]", "bg-[#E6F3FF]");
+            speakGuarded(item.s, state.autoSlow, runId, () => {
+              const pauseMs = state.autoSlow ? 1400 : 1150;
+              state.autoTimer = setTimeout(() => advanceAutoPlay(runId), pauseMs);
+            });
+          }, 550);
+        }
+      });
+    }
+
+    function startAutoPlay(mode) {
+      // Clicking the already active mode button toggles it OFF
+      if (state.autoPlaying && state.autoMode === mode) {
+        stopAutoPlay(true);
+        showToast("已暫停輪播");
+        return;
+      }
+      const list = getCurrentWordList();
+      if (!list.length) {
+        showToast("目前清單沒有單字可播放喔");
+        return;
+      }
+      stopAutoPlay(true);
+      state.autoRunId++;
+      const runId = state.autoRunId;
+      state.autoPlaying = true;
+      state.autoMode = mode;
+      sfx.pop();
+      renderAutoPlayUI();
+      showToast(mode === "both" ? "💬 一鍵「單字＋例句」輪播開始！" : "🔊 一鍵「只播單字」輪播開始！");
+      runAutoPlayStep(runId);
+    }
+
+    function renderBookView(autoSpeak = false) {
+      renderBookFilters();
+      const list = getCurrentWordList();
+      const heroCard = document.getElementById("hero-card");
+      const grid = document.getElementById("word-grid");
+      const emptyBox = document.getElementById("empty-search");
+
+      document.getElementById("btn-refresh-daily").classList.toggle("hidden", state.catId !== "daily" || !!state.search.trim());
+
+      if (list.length === 0) {
+        heroCard.classList.add("hidden");
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        document.getElementById("grid-cat-count").textContent = `0 個單字`;
+        return;
+      }
+
+      heroCard.classList.remove("hidden");
+      emptyBox.classList.add("hidden");
+
+      const item = getSelectedWord();
+      const idx = list.findIndex((w) => w.id === item.id);
+      const cat = getCatById(item.catId);
+      const isLearned = state.prog.learned.includes(item.id);
+      const { syllables, ipa, stressIdx } = parsePhonicsParts(item);
+      const stressInfo = buildStressDiagram(syllables, stressIdx);
+
+      document.getElementById("hero-blob").style.background = cat.blob;
+      document.getElementById("hero-illust").innerHTML = renderIllustrationHTML(item, "hero");
+      document.getElementById("hero-index-hint").textContent = `第 ${idx + 1} / ${list.length} 個`;
+
+      document.getElementById("hero-zh-pill").textContent = item.zh;
+      document.getElementById("hero-cat-pill").textContent = `${cat.icon} ${cat.nameZh} ${cat.nameEn}`;
+      document.getElementById("hero-level-pill").textContent = item.l === 1 ? "基礎單字" : "進階單字";
+      document.getElementById("hero-word").textContent = item.w;
+      document.getElementById("hero-ipa").textContent = ipa || item.ph;
+      document.getElementById("hero-stress-svg").innerHTML = stressInfo.svg;
+      document.getElementById("hero-stress-pill").textContent = stressInfo.label;
+
+      document.getElementById("hero-sentence").textContent = item.s;
+      document.getElementById("hero-sentence-zh").textContent = item.sz;
+
+      document.getElementById("i-know-star").textContent = isLearned ? "⭐" : "☆";
+      document.getElementById("i-know-text").textContent = isLearned ? "已經會念囉！" : "我會念了！";
+
+      const tileItems = syllables.length > 1
+        ? syllables.map((syl) => ({ text: syl, speakVal: syl }))
+        : item.w.split("").filter((c) => /[a-z]/i.test(c)).map((ch) => ({ text: ch, speakVal: ch }));
+
+      const tilesWrap = document.getElementById("hero-tiles");
+      tilesWrap.innerHTML = tileItems.map((t) => `
+        <button type="button" data-say="${t.speakVal}"
+          class="syllable-tile min-w-[38px] h-10 px-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center cursor-pointer">
+          ${t.text}
+        </button>
+      `).join("");
+
+      tilesWrap.querySelectorAll(".syllable-tile").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx.pop();
+          speak(btn.dataset.say, false);
+        });
+      });
+
+      if (state.search.trim()) {
+        document.getElementById("grid-cat-title").innerHTML = `<span>🔍</span><span>搜尋「${state.search.trim()}」</span>`;
+      } else if (state.catId === "daily") {
+        document.getElementById("grid-cat-title").innerHTML = `<span>✨</span><span>今日 5 個精選單字</span>`;
+      } else {
+        document.getElementById("grid-cat-title").innerHTML = `<span>${cat.icon}</span><span>${cat.nameZh} ${cat.nameEn}</span>`;
+      }
+      document.getElementById("grid-cat-count").textContent = `${list.length} 個單字`;
+
+      grid.innerHTML = list.map((w) => {
+        const selected = w.id === item.id;
+        const done = state.prog.learned.includes(w.id);
+        const wCat = getCatById(w.catId);
+        return `
+          <button type="button" data-wid="${w.id}"
+            class="mini-word-card rounded-2xl p-3.5 text-center flex flex-col items-center justify-between gap-1.5 cursor-pointer relative ${
+              selected ? "is-selected" : ""
+            }">
+            ${done ? `<span title="已學會" class="absolute top-2 right-2 text-sm">⭐</span>` : ""}
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mt-0.5" style="background:${wCat.blob}">
+              ${renderIllustrationHTML(w, "mini")}
+            </div>
+            <div class="space-y-0.5 mt-1">
+              <div class="word-label text-base sm:text-lg font-black text-[#2E2522] leading-tight">${w.w}</div>
+              <div class="text-xs font-extrabold text-[#8A7D70]">${w.zh}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".mini-word-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          stopAutoPlay();
+          state.selectedWordId = card.dataset.wid;
+          const clickedWord = ALL_WORDS.find((x) => x.id === state.selectedWordId);
+          renderBookView(false);
+          if (clickedWord) {
+            speak(clickedWord.w, false);
+            bounceHeroIllust();
+          }
+          document.getElementById("hero-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      if (autoSpeak) speak(item.w, false);
+    }
+
+    function bounceHeroIllust() {
+      const f = document.getElementById("hero-illust-btn");
+      f.classList.remove("anim-bounce");
+      void f.offsetWidth;
+      f.classList.add("anim-bounce");
+    }
+
+    function stepHero(delta) {
+      stopAutoPlay();
+      const list = getCurrentWordList();
+      if (!list.length) return;
+      const curIdx = list.findIndex((w) => w.id === state.selectedWordId);
+      state.selectedWordId = list[(curIdx + delta + list.length) % list.length].id;
+      sfx.pop();
+      renderBookView(true);
+      bounceHeroIllust();
+    }
+
+    // =========================================================================
+    // 8. VIEW 2: ✍️ 字母手寫 (ABC WRITING & WORD TRACING CANVAS)
+    // =========================================================================
+    const writeCanvas = document.getElementById("write-canvas");
+    const wCtx = writeCanvas.getContext("2d");
+
+    function getWriteCanvasBox() {
+      const rect = writeCanvas.getBoundingClientRect();
+      return { W: Math.max(300, rect.width), H: Math.max(240, rect.height) };
+    }
+
+    function resizeWriteCanvas() {
+      const { W, H } = getWriteCanvasBox();
+      const dpr = window.devicePixelRatio || 1;
+      writeCanvas.width = Math.round(W * dpr);
+      writeCanvas.height = Math.round(H * dpr);
+      wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawWriteCanvas();
+    }
+
+    function getActiveLetterStrokes() {
+      const entry = ABC_DATA[state.writeLetterIdx];
+      if (state.writeMode === "upper") return UPPER_STROKES[entry.l] || [];
+      if (state.writeMode === "lower") return LOWER_STROKES[entry.l.toLowerCase()] || [];
+      return [];
+    }
+
+    function normToCanvas(nx, ny, W, H) {
+      // Map normalized 0..100 into a centered square matching H
+      const size = H;
+      const offsetX = (W - size) / 2;
+      return { x: offsetX + (nx / 100) * size, y: (ny / 100) * size };
+    }
+
+    function drawFourLines(W, H) {
+      const ySky = 0.18 * H;
+      const yMid = 0.48 * H;
+      const yBase = 0.78 * H;
+      const yDesc = 0.93 * H;
+
+      wCtx.save();
+      // Subtle tint between midline & baseline (x-height band)
+      wCtx.fillStyle = "rgba(255, 243, 214, 0.32)";
+      wCtx.fillRect(0, yMid, W, yBase - yMid);
+
+      // Sky line (soft sky-blue dashed)
+      wCtx.strokeStyle = "#93C5FD";
+      wCtx.lineWidth = 1.6;
+      wCtx.setLineDash([7, 6]);
+      wCtx.beginPath(); wCtx.moveTo(16, ySky); wCtx.lineTo(W - 16, ySky); wCtx.stroke();
+
+      // Midline (soft pink dashed)
+      wCtx.strokeStyle = "#FDA4AF";
+      wCtx.lineWidth = 1.6;
+      wCtx.setLineDash([5, 6]);
+      wCtx.beginPath(); wCtx.moveTo(16, yMid); wCtx.lineTo(W - 16, yMid); wCtx.stroke();
+
+      // Baseline (warm brown solid)
+      wCtx.strokeStyle = "#D4A373";
+      wCtx.lineWidth = 2.2;
+      wCtx.setLineDash([]);
+      wCtx.beginPath(); wCtx.moveTo(16, yBase); wCtx.lineTo(W - 16, yBase); wCtx.stroke();
+
+      // Descender line (very soft beige dashed)
+      wCtx.strokeStyle = "#E7DEC8";
+      wCtx.lineWidth = 1.4;
+      wCtx.setLineDash([5, 6]);
+      wCtx.beginPath(); wCtx.moveTo(16, yDesc); wCtx.lineTo(W - 16, yDesc); wCtx.stroke();
+      wCtx.restore();
+    }
+
+    function drawGuideOnCanvas(W, H) {
+      if (!state.showGhost) return;
+      wCtx.save();
+
+      if (state.writeMode === "word") {
+        const wordObj = ALL_WORDS.find((w) => w.id === state.writeWordId) || ALL_WORDS[0];
+        const text = wordObj.w;
+        // Scale font smoothly so long words fit nicely
+        let fontSize = Math.min(H * 0.46, (W - 48) / Math.max(4.5, text.length * 0.62));
+        wCtx.font = `900 ${Math.round(fontSize)}px ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", sans-serif`;
+        wCtx.textAlign = "center";
+        wCtx.textBaseline = "alphabetic";
+        wCtx.fillStyle = "rgba(186, 171, 152, 0.30)";
+        wCtx.fillText(text, W / 2, 0.78 * H);
+        wCtx.strokeStyle = "rgba(165, 146, 124, 0.45)";
+        wCtx.lineWidth = 1.8;
+        wCtx.setLineDash([4, 4]);
+        wCtx.strokeText(text, W / 2, 0.78 * H);
+        wCtx.restore();
+        return;
+      }
+
+      const strokes = getActiveLetterStrokes();
+      // Draw soft thick ghost letter
+      wCtx.lineCap = "round";
+      wCtx.lineJoin = "round";
+      strokes.forEach((pts) => {
+        if (!pts.length) return;
+        wCtx.beginPath();
+        const p0 = normToCanvas(pts[0][0], pts[0][1], W, H);
+        wCtx.moveTo(p0.x, p0.y);
+        for (let i = 1; i < pts.length; i++) {
+          const p = normToCanvas(pts[i][0], pts[i][1], W, H);
+          wCtx.lineTo(p.x, p.y);
+        }
+        wCtx.strokeStyle = "rgba(218, 205, 188, 0.55)";
+        wCtx.lineWidth = Math.max(20, H * 0.085);
+        wCtx.stroke();
+
+        // Inner dashed trace center-line
+        wCtx.strokeStyle = "rgba(176, 156, 134, 0.65)";
+        wCtx.lineWidth = 2.2;
+        wCtx.setLineDash([5, 6]);
+        wCtx.stroke();
+        wCtx.setLineDash([]);
+      });
+
+      // Draw numbered starting circles (1, 2, 3...)
+      strokes.forEach((pts, sIdx) => {
+        if (!pts.length) return;
+        const start = normToCanvas(pts[0][0], pts[0][1], W, H);
+        wCtx.beginPath();
+        wCtx.arc(start.x, start.y, 11, 0, Math.PI * 2);
+        wCtx.fillStyle = "#FF7B29";
+        wCtx.fill();
+        wCtx.lineWidth = 2;
+        wCtx.strokeStyle = "#FFFFFF";
+        wCtx.stroke();
+
+        wCtx.fillStyle = "#FFFFFF";
+        wCtx.font = "900 11px ui-rounded, sans-serif";
+        wCtx.textAlign = "center";
+        wCtx.textBaseline = "middle";
+        wCtx.fillText(String(sIdx + 1), start.x, start.y + 0.5);
+      });
+      wCtx.restore();
+    }
+
+    function drawUserStrokes() {
+      wCtx.save();
+      wCtx.lineCap = "round";
+      wCtx.lineJoin = "round";
+      state.userStrokes.forEach((st) => {
+        if (!st.pts.length) return;
+        wCtx.strokeStyle = st.color;
+        wCtx.lineWidth = st.size;
+        wCtx.beginPath();
+        wCtx.moveTo(st.pts[0].x, st.pts[0].y);
+        if (st.pts.length === 1) {
+          wCtx.lineTo(st.pts[0].x + 0.1, st.pts[0].y + 0.1);
+        } else {
+          for (let i = 1; i < st.pts.length - 1; i++) {
+            const mx = (st.pts[i].x + st.pts[i + 1].x) / 2;
+            const my = (st.pts[i].y + st.pts[i + 1].y) / 2;
+            wCtx.quadraticCurveTo(st.pts[i].x, st.pts[i].y, mx, my);
+          }
+          const last = st.pts[st.pts.length - 1];
+          wCtx.lineTo(last.x, last.y);
+        }
+        wCtx.stroke();
+      });
+      wCtx.restore();
+    }
+
+    function redrawWriteCanvas() {
+      const { W, H } = getWriteCanvasBox();
+      wCtx.clearRect(0, 0, W, H);
+      drawFourLines(W, H);
+      drawGuideOnCanvas(W, H);
+      drawUserStrokes();
+    }
+
+    function stopStrokeDemo() {
+      if (state.demoRaf) cancelAnimationFrame(state.demoRaf);
+      state.demoRaf = null;
+      document.getElementById("write-stroke-hint-badge").classList.add("hidden");
+    }
+
+    function playStrokeDemo() {
+      stopStrokeDemo();
+      if (state.writeMode === "word") {
+        const w = ALL_WORDS.find((x) => x.id === state.writeWordId) || ALL_WORDS[0];
+        speak(w.w, true);
+        showToast("📝 單字模式請沿著虛線描寫，並跟著慢慢念喔！");
+        return;
+      }
+      const strokes = getActiveLetterStrokes();
+      if (!strokes.length) return;
+
+      const badge = document.getElementById("write-stroke-hint-badge");
+      badge.classList.remove("hidden");
+      const entry = ABC_DATA[state.writeLetterIdx];
+      speak(entry.l, false);
+
+      // Build dense segments across all strokes
+      const { W, H } = getWriteCanvasBox();
+      const canvasStrokes = strokes.map((pts) => pts.map((p) => normToCanvas(p[0], p[1], W, H)));
+      let sIdx = 0;
+      let t = 0; // 0..1 within current stroke
+      const speed = 0.022;
+
+      function frame() {
+        redrawWriteCanvas();
+        wCtx.save();
+        wCtx.lineCap = "round";
+        wCtx.lineJoin = "round";
+        wCtx.strokeStyle = "#8B5CF6";
+        wCtx.lineWidth = Math.max(12, H * 0.048);
+
+        // Completed demo strokes
+        for (let k = 0; k < sIdx; k++) {
+          const pts = canvasStrokes[k];
+          wCtx.beginPath();
+          wCtx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) wCtx.lineTo(pts[i].x, pts[i].y);
+          wCtx.stroke();
+        }
+
+        // Current partial stroke
+        const cur = canvasStrokes[sIdx];
+        const segCount = Math.max(1, cur.length - 1);
+        const exact = t * segCount;
+        const fullSegs = Math.floor(exact);
+        const frac = exact - fullSegs;
+
+        wCtx.beginPath();
+        wCtx.moveTo(cur[0].x, cur[0].y);
+        for (let i = 1; i <= Math.min(fullSegs, cur.length - 1); i++) wCtx.lineTo(cur[i].x, cur[i].y);
+        let tip = cur[cur.length - 1];
+        if (fullSegs < cur.length - 1) {
+          const a = cur[fullSegs], b = cur[fullSegs + 1];
+          tip = { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
+          wCtx.lineTo(tip.x, tip.y);
+        }
+        wCtx.stroke();
+
+        // Friendly bee marker at the tip
+        wCtx.font = "24px sans-serif";
+        wCtx.textAlign = "center";
+        wCtx.textBaseline = "middle";
+        wCtx.fillText("🐝", tip.x, tip.y - 4);
+        wCtx.restore();
+
+        t += speed;
+        if (t >= 1) {
+          t = 0;
+          sIdx++;
+          sfx.pop();
+        }
+        if (sIdx < canvasStrokes.length) {
+          state.demoRaf = requestAnimationFrame(frame);
+        } else {
+          setTimeout(() => {
+            stopStrokeDemo();
+            redrawWriteCanvas();
+          }, 550);
+        }
+      }
+      state.demoRaf = requestAnimationFrame(frame);
+    }
+
+    function renderCrayonPalette() {
+      const wrap = document.getElementById("crayon-palette");
+      wrap.innerHTML = CRAYONS.map((c) => `
+        <button type="button" data-hex="${c.hex}" title="${c.name}"
+          class="crayon-dot w-7 h-7 rounded-full cursor-pointer transition hover:scale-110 ${
+            state.crayonColor === c.hex ? "ring-3 ring-offset-2 ring-[#3A302A] scale-110" : "border-2 border-white shadow-xs"
+          }" style="background:${c.hex}"></button>
+      `).join("");
+
+      wrap.querySelectorAll(".crayon-dot").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.crayonColor = b.dataset.hex;
+          sfx.pop();
+          renderCrayonPalette();
+        });
+      });
+
+      document.querySelectorAll(".bsize-btn").forEach((b) => {
+        const active = Number(b.dataset.bsize) === state.brushSize;
+        b.className = active
+          ? "bsize-btn px-2.5 py-0.5 rounded-full text-[11px] font-black cursor-pointer bg-[#FF7B29] text-white"
+          : "bsize-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer text-[#7D7063]";
+      });
+    }
+
+    function renderWriteStudio(clearCanvas = false) {
+      stopStrokeDemo();
+      if (clearCanvas) state.userStrokes = [];
+
+      // Mode pills
+      document.querySelectorAll(".wmode-btn").forEach((b) => {
+        const active = b.dataset.wmode === state.writeMode;
+        b.className = active
+          ? "wmode-btn px-3 py-1 rounded-full text-xs font-black cursor-pointer bg-[#FF5D8F] text-white shadow-xs"
+          : "wmode-btn px-3 py-1 rounded-full text-xs font-bold cursor-pointer text-[#7D7063] hover:text-[#3A302A]";
+      });
+
+      const isWordMode = state.writeMode === "word";
+      document.getElementById("abc-picker-wrap").classList.toggle("hidden", isWordMode);
+      document.getElementById("word-trace-picker-wrap").classList.toggle("hidden", !isWordMode);
+      document.getElementById("btn-write-demo").classList.toggle("hidden", isWordMode);
+      renderHeader();
+
+      if (!isWordMode) {
+        const entry = ABC_DATA[state.writeLetterIdx];
+        document.getElementById("abc-progress-text").textContent = `已完成 ${state.prog.writtenLetters.length} / 26 個字母`;
+
+        const picker = document.getElementById("abc-picker");
+        picker.innerHTML = ABC_DATA.map((a, idx) => {
+          const active = idx === state.writeLetterIdx;
+          const done = state.prog.writtenLetters.includes(a.l);
+          const disp = state.writeMode === "upper" ? a.l : a.l.toLowerCase();
+          return `
+            <button type="button" data-lidx="${idx}"
+              class="abc-pill shrink-0 w-10 h-10 rounded-xl text-sm font-black flex items-center justify-center relative cursor-pointer ${
+                active ? "pill-orange" : done ? "bg-[#EEFCF5] border-[1.5px] border-[#8EE0B6] text-[#128052]" : "pill-white text-[#4D3F35]"
+              }">
+              <span>${disp}</span>
+              ${done && !active ? `<span class="absolute -top-1 -right-1 text-[9px]">⭐</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        picker.querySelectorAll(".abc-pill").forEach((b) => {
+          b.addEventListener("click", () => {
+            sfx.pop();
+            state.writeLetterIdx = Number(b.dataset.lidx);
+            renderWriteStudio(true);
+            speak(ABC_DATA[state.writeLetterIdx].l, false);
+          });
+        });
+
+        document.getElementById("write-side-badge").textContent = "字母自然發音卡";
+        document.getElementById("write-side-big").textContent = `${entry.l} ${entry.l.toLowerCase()}`;
+        document.getElementById("write-side-phonics").textContent = entry.ph;
+        document.getElementById("write-side-emoji").textContent = entry.e;
+        document.getElementById("write-side-word").textContent = entry.w;
+        document.getElementById("write-side-zh").textContent = entry.zh;
+        document.getElementById("btn-write-speak-label").textContent = `聽 ${entry.l} 與 ${entry.w}`;
+      } else {
+        const list = getCurrentWordList();
+        let wordObj = list.find((x) => x.id === state.writeWordId) || ALL_WORDS.find((x) => x.id === state.writeWordId) || list[0] || ALL_WORDS[0];
+        state.writeWordId = wordObj.id;
+
+        document.getElementById("wtrace-emoji").textContent = wordObj.e;
+        document.getElementById("wtrace-label").textContent = wordObj.w;
+        document.getElementById("wtrace-zh").textContent = wordObj.zh;
+
+        document.getElementById("write-side-badge").textContent = "繪本單字臨摹";
+        document.getElementById("write-side-big").textContent = wordObj.w;
+        document.getElementById("write-side-phonics").textContent = wordObj.ph;
+        document.getElementById("write-side-emoji").textContent = wordObj.e;
+        document.getElementById("write-side-word").textContent = wordObj.w;
+        document.getElementById("write-side-zh").textContent = wordObj.zh;
+        document.getElementById("btn-write-speak-label").textContent = `聽「${wordObj.w}」發音`;
+      }
+
+      renderCrayonPalette();
+      requestAnimationFrame(resizeWriteCanvas);
+    }
+
+    function bindCanvasPointerEvents() {
+      function getPos(e) {
+        const rect = writeCanvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      writeCanvas.addEventListener("pointerdown", (e) => {
+        stopStrokeDemo();
+        e.preventDefault();
+        writeCanvas.setPointerCapture(e.pointerId);
+        state.isDrawing = true;
+        const p = getPos(e);
+        state.userStrokes.push({ color: state.crayonColor, size: state.brushSize, pts: [p] });
+        redrawWriteCanvas();
+      });
+
+      writeCanvas.addEventListener("pointermove", (e) => {
+        if (!state.isDrawing) return;
+        e.preventDefault();
+        const cur = state.userStrokes[state.userStrokes.length - 1];
+        if (!cur) return;
+        const p = getPos(e);
+        const last = cur.pts[cur.pts.length - 1];
+        if (Math.hypot(p.x - last.x, p.y - last.y) > 1.8) {
+          cur.pts.push(p);
+          redrawWriteCanvas();
+        }
+      });
+
+      const endDraw = () => { state.isDrawing = false; };
+      writeCanvas.addEventListener("pointerup", endDraw);
+      writeCanvas.addEventListener("pointercancel", endDraw);
+      window.addEventListener("resize", () => {
+        if (state.mode === "write") resizeWriteCanvas();
+      });
+    }
+
+    // =========================================================================
+    // 9. PRINTABLE WORKSHEET GENERATOR (A–Z or Current Category)
+    // =========================================================================
+    function printWorksheet(kind) {
+      const sheet = document.getElementById("print-sheet");
+      if (kind === "abc") {
+        const isLower = state.writeMode === "lower";
+        const rows = ABC_DATA.map((a) => {
+          const ch = isLower ? a.l.toLowerCase() : a.l;
+          return `
+            <div class="print-row">
+              <div style="width:86px; text-align:center;">
+                <div style="font-size:26px;">${a.e}</div>
+                <div style="font-size:12px; font-weight:800;">${a.w} ${a.zh}</div>
+              </div>
+              <div class="print-guide">
+                <span class="print-ghost">${ch}</span>
+                <span class="print-ghost">${ch}</span>
+                <span class="print-ghost">${ch}</span>
+                <span class="print-ghost">${ch}</span>
+                <span class="print-ghost">${ch}</span>
+                <span class="print-ghost">${ch}</span>
+              </div>
+            </div>`;
+        }).join("");
+        sheet.innerHTML = `<h2 style="font-size:18px;font-weight:900;margin-bottom:10px;">🐻 にこにこ English — A–Z 字母四線格描紅練習單（${isLower ? "小寫" : "大寫"}）</h2>${rows}`;
+      } else {
+        const list = getCurrentWordList().slice(0, 16);
+        const cat = state.catId === "daily" ? { nameZh: "今日 5 個精選", nameEn: "Daily" } : getCatById(state.catId);
+        const rows = list.map((w) => `
+          <div class="print-row">
+            <div style="width:120px; display:flex; align-items:center; gap:8px;">
+              <span style="font-size:26px;">${w.e}</span>
+              <div>
+                <div style="font-size:14px; font-weight:900;">${w.w}</div>
+                <div style="font-size:11px; color:#666;">${w.zh}</div>
+              </div>
+            </div>
+            <div class="print-guide">
+              <span class="print-ghost">${w.w}</span>
+              <span class="print-ghost">${w.w}</span>
+            </div>
+          </div>`).join("");
+        sheet.innerHTML = `<h2 style="font-size:18px;font-weight:900;margin-bottom:10px;">🐻 にこにこ English — ${cat.nameZh} ${cat.nameEn} 單字描紅學習單</h2>${rows}`;
+      }
+      window.print();
+    }
+
+    // =========================================================================
+    // 10. VIEW 3: 🎯 聽音找圖 (LISTEN & FIND)
+    // =========================================================================
+    function getPoolForGames() {
+      if (state.catId === "daily") {
+        const extras = shuffle(ALL_WORDS.filter((w) => !state.dailyWords.some((d) => d.id === w.id))).slice(0, 7);
+        return [...state.dailyWords, ...extras];
+      }
+      return getCatById(state.catId).words;
+    }
+
+    function initQuiz() {
+      const pool = getPoolForGames();
+      state.quizList = shuffle(pool).slice(0, 8);
+      state.quizIdx = 0; state.quizScore = 0; state.quizStreak = 0; state.quizLocked = false;
+      const catLabel = state.catId === "daily" ? "✨ 今日精選" : `${getCatById(state.catId).icon} ${getCatById(state.catId).nameZh} ${getCatById(state.catId).nameEn}`;
+      document.getElementById("quiz-cat-sub").textContent = `目前主題：${catLabel}`;
+      document.getElementById("quiz-active").classList.remove("hidden");
+      document.getElementById("quiz-finish").classList.add("hidden");
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const target = state.quizList[state.quizIdx];
+      const pool = getPoolForGames();
+      const total = state.quizList.length;
+
+      document.getElementById("quiz-progress-pill").textContent = `第 ${state.quizIdx + 1} / ${total} 題`;
+      document.getElementById("quiz-streak-pill").textContent = `🔥 連對 ${state.quizStreak}`;
+      document.getElementById("quiz-bar").style.width = `${((state.quizIdx + 1) / total) * 100}%`;
+      document.getElementById("quiz-feedback").textContent = "";
+
+      const opts = shuffle([target, ...shuffle(pool.filter((w) => w.id !== target.id)).slice(0, 3)]);
+      state.quizLocked = false;
+
+      const wrap = document.getElementById("quiz-options");
+      wrap.innerHTML = opts.map((o) => {
+        const c = getCatById(o.catId);
+        return `
+          <button type="button" data-oid="${o.id}"
+            class="quiz-choice mini-word-card rounded-3xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer min-h-[152px]">
+            <div class="w-20 h-20 rounded-2xl flex items-center justify-center" style="background:${c.blob}">
+              <span class="text-5xl leading-none">${o.e}</span>
+            </div>
+            <div class="text-lg font-black text-[#2E2522]">${o.zh}</div>
+            ${state.prog.parentMode ? `<div class="text-xs font-bold text-[#9A8C7E]">${o.w}</div>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".quiz-choice").forEach((btn) => {
+        btn.addEventListener("click", () => checkQuizChoice(btn, target));
+      });
+      setTimeout(() => speak(target.w, false), 220);
+    }
+
+    function checkQuizChoice(btn, target) {
+      if (state.quizLocked) return;
+      const fb = document.getElementById("quiz-feedback");
+      if (btn.dataset.oid === target.id) {
+        state.quizLocked = true; state.quizScore++; state.quizStreak++;
+        sfx.good();
+        btn.style.borderColor = "#20B87A"; btn.style.background = "#EEFCF5";
+        fb.className = "text-sm font-black min-h-[22px] text-[#158A5A]";
+        fb.textContent = `🎉 答對了！就是「${target.w}（${target.zh}）」！`;
+        document.getElementById("quiz-streak-pill").textContent = `🔥 連對 ${state.quizStreak}`;
+        if (state.quizStreak % 4 === 0) burstConfetti(18);
+        setTimeout(() => {
+          state.quizIdx++;
+          if (state.quizIdx >= state.quizList.length) finishQuiz();
+          else renderQuizStep();
+        }, 1000);
+      } else {
+        state.quizStreak = 0; sfx.oops();
+        btn.classList.add("anim-wiggle", "opacity-45"); btn.disabled = true;
+        fb.className = "text-sm font-black min-h-[22px] text-[#D9386B]";
+        fb.textContent = "差一點點～點「🐢 慢慢念」再聽聽看喔！";
+        document.getElementById("quiz-streak-pill").textContent = `🔥 連對 0`;
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById("quiz-active").classList.add("hidden");
+      document.getElementById("quiz-finish").classList.remove("hidden");
+      const bonus = Math.max(3, Math.round(state.quizScore * 0.75));
+      state.prog.quizWins++; state.prog.stars += bonus;
+      saveProg(); renderHeader(); sfx.win(); burstConfetti(38);
+      document.getElementById("quiz-win-score").textContent = `答對 ${state.quizScore} / ${state.quizList.length} 題 · 獲得 +${bonus} ⭐`;
+    }
+
+    // =========================================================================
+    // 11. VIEW 4: 🐝 拼字積木 (WORD BLOCKS SPELLING)
+    // =========================================================================
+    function initSpell() {
+      state.spellDeck = shuffle(getPoolForGames());
+      state.spellIdx = 0;
+      loadSpellWord();
+    }
+
+    function loadSpellWord() {
+      if (state.spellIdx >= state.spellDeck.length) {
+        state.spellDeck = shuffle(getPoolForGames());
+        state.spellIdx = 0;
+      }
+      const item = state.spellDeck[state.spellIdx];
+      state.spellWord = item;
+      state.spellDone = false;
+      const letters = item.w.toLowerCase().replace(/[^a-z]/g, "").split("");
+      let mixed = shuffle(letters);
+      if (letters.length > 2 && mixed.join("") === letters.join("")) mixed = shuffle(letters);
+      state.spellTiles = mixed.map((ch) => ({ ch, used: false }));
+      state.spellEntered = [];
+
+      document.getElementById("spell-badge").textContent = `第 ${state.spellIdx + 1} 題`;
+      document.getElementById("spell-emoji").textContent = item.e;
+      document.getElementById("spell-zh").textContent = item.zh;
+      document.getElementById("spell-ph").textContent = item.ph.split(" · ")[0];
+      document.getElementById("spell-fb").textContent = "";
+      document.getElementById("spell-next").classList.add("hidden");
+
+      renderSpellBoard();
+      setTimeout(() => speak(item.w, false), 200);
+    }
+
+    function renderSpellBoard() {
+      const target = state.spellWord.w.toLowerCase();
+      let pos = 0;
+      const slotsEl = document.getElementById("spell-slots");
+      slotsEl.innerHTML = target.split("").map((c) => {
+        if (c === " ") return `<span class="w-4 inline-block"></span>`;
+        if (c === "-") return `<span class="font-black text-xl text-[#9A8C7E]">-</span>`;
+        const idx = pos++;
+        const tileIdx = state.spellEntered[idx];
+        const filled = tileIdx !== undefined;
+        return `
+          <button type="button" data-spos="${idx}" ${!filled || state.spellDone ? "disabled" : ""}
+            class="sp-slot w-11 h-12 sm:w-12 sm:h-13 rounded-2xl border-2 text-xl font-black uppercase flex items-center justify-center transition ${
+              state.spellDone ? "border-[#20B87A] bg-[#EEFCF5] text-[#158A5A]"
+                : filled ? "border-[#FF7B29] bg-[#FFF4DC] text-[#3A302A] cursor-pointer"
+                : "border-dashed border-[#DFD3BF] bg-[#FAF5EC]"
+            }">
+            ${filled ? state.spellTiles[tileIdx].ch : ""}
+          </button>
+        `;
+      }).join("");
+
+      slotsEl.querySelectorAll(".sp-slot").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (state.spellDone) return;
+          const p = Number(b.dataset.spos);
+          const tIdx = state.spellEntered[p];
+          if (tIdx !== undefined) {
+            state.spellTiles[tIdx].used = false;
+            state.spellEntered.splice(p, 1);
+            sfx.pop();
+            renderSpellBoard();
+          }
+        });
+      });
+
+      const poolEl = document.getElementById("spell-pool");
+      poolEl.innerHTML = state.spellTiles.map((t, i) => `
+        <button type="button" data-tidx="${i}" ${t.used || state.spellDone ? "disabled" : ""}
+          class="sp-tile w-11 h-12 sm:w-12 sm:h-13 rounded-2xl text-xl font-black uppercase flex items-center justify-center transition ${
+            t.used ? "opacity-25 scale-90 bg-[#F3EBD9] border border-[#E6DAC6] cursor-default"
+              : "pill-white text-[#3A302A] cursor-pointer hover:border-[#FF7B29]"
+          }">
+          ${t.ch}
+        </button>
+      `).join("");
+
+      poolEl.querySelectorAll(".sp-tile").forEach((b) => {
+        b.addEventListener("click", () => pickSpellTile(Number(b.dataset.tidx)));
+      });
+    }
+
+    function pickSpellTile(tIdx) {
+      if (state.spellDone) return;
+      const t = state.spellTiles[tIdx];
+      if (!t || t.used) return;
+      t.used = true;
+      state.spellEntered.push(tIdx);
+      sfx.pop();
+      renderSpellBoard();
+
+      const expected = state.spellWord.w.toLowerCase().replace(/[^a-z]/g, "");
+      if (state.spellEntered.length === expected.length) {
+        const got = state.spellEntered.map((i) => state.spellTiles[i].ch).join("");
+        const fb = document.getElementById("spell-fb");
+        if (got === expected) {
+          state.spellDone = true;
+          state.prog.spellsCorrect++;
+          state.prog.stars += 2;
+          saveProg(); renderHeader(); sfx.good(); burstConfetti(22);
+          fb.className = "text-center text-sm font-black min-h-[22px] text-[#158A5A]";
+          fb.textContent = `🎉 拼對囉！${state.spellWord.w} = ${state.spellWord.zh} (+2 ⭐)`;
+          document.getElementById("spell-next").classList.remove("hidden");
+          renderSpellBoard();
+          speak(state.spellWord.w, false);
+        } else {
+          sfx.oops();
+          fb.className = "text-center text-sm font-black min-h-[22px] text-[#D9386B]";
+          fb.textContent = "差一點點喔！點上方積木可以拿下來重排～";
+          const s = document.getElementById("spell-slots");
+          s.classList.add("anim-wiggle");
+          setTimeout(() => s.classList.remove("anim-wiggle"), 380);
+        }
+      }
+    }
+
+    function spellHintLetter() {
+      if (state.spellDone) return;
+      const expected = state.spellWord.w.toLowerCase().replace(/[^a-z]/g, "");
+      let pos = 0;
+      while (pos < state.spellEntered.length && state.spellTiles[state.spellEntered[pos]].ch === expected[pos]) pos++;
+      while (state.spellEntered.length > pos) {
+        const rem = state.spellEntered.pop();
+        state.spellTiles[rem].used = false;
+      }
+      const need = expected[pos];
+      const idx = state.spellTiles.findIndex((t) => !t.used && t.ch === need);
+      if (idx >= 0) pickSpellTile(idx);
+    }
+
+    // =========================================================================
+    // 12. VIEW 5: 🃏 聲音翻翻樂 (MEMORY MATCH)
+    // =========================================================================
+    function initMemory() {
+      const pool = shuffle(getPoolForGames()).slice(0, 6);
+      const deck = [];
+      pool.forEach((w) => {
+        deck.push({ pairId: w.id, kind: "pic", word: w });
+        deck.push({ pairId: w.id, kind: "txt", word: w });
+      });
+      state.memCards = shuffle(deck);
+      state.memOpen = []; state.memMatched = new Set(); state.memMoves = 0; state.memLocked = false;
+      document.getElementById("memory-win").classList.add("hidden");
+      renderMemory();
+    }
+
+    function renderMemory() {
+      document.getElementById("mem-matched").textContent = state.memMatched.size;
+      document.getElementById("mem-moves").textContent = state.memMoves;
+      const grid = document.getElementById("memory-grid");
+      grid.innerHTML = state.memCards.map((c, idx) => {
+        const matched = state.memMatched.has(c.pairId);
+        const open = matched || state.memOpen.includes(idx);
+        if (!open) {
+          return `
+            <button type="button" data-midx="${idx}"
+              class="mem-btn h-28 sm:h-32 rounded-3xl bg-[#FFF3D1] border-2 border-[#F6D582] shadow-[0_4px_0_#EAC363] hover:bg-[#FFECB5] flex flex-col items-center justify-center gap-1 cursor-pointer transition active:translate-y-0.5">
+              <span class="text-3xl">🐻</span>
+              <span class="text-xs font-black text-[#8F6314]">點我翻開</span>
+            </button>
+          `;
+        }
+        const cat = getCatById(c.word.catId);
+        return `
+          <div class="h-28 sm:h-32 rounded-3xl border-2 p-2.5 flex flex-col items-center justify-center text-center anim-bounce ${
+            matched ? "bg-[#EEFCF5] border-[#20B87A]" : "bg-white border-[#FF7B29] shadow-sm"
+          }">
+            ${
+              c.kind === "pic"
+                ? `<div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:${cat.blob}">
+                     <span class="text-4xl leading-none">${c.word.e}</span>
+                   </div>
+                   <span class="text-xs font-extrabold text-[#6E6054] mt-1">${c.word.zh}</span>`
+                : `<span class="text-base sm:text-lg font-black text-[#2E2522] leading-tight">${c.word.w}</span>
+                   <span class="text-[11px] font-extrabold text-[#2E9BFF] mt-1">🔊 點字發音</span>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".mem-btn").forEach((b) => {
+        b.addEventListener("click", () => flipMemoryCard(Number(b.dataset.midx)));
+      });
+    }
+
+    function flipMemoryCard(idx) {
+      if (state.memLocked || state.memOpen.includes(idx)) return;
+      const card = state.memCards[idx];
+      if (state.memMatched.has(card.pairId)) return;
+      sfx.flip();
+      state.memOpen.push(idx);
+      speak(card.word.w, false);
+      renderMemory();
+
+      if (state.memOpen.length === 2) {
+        state.memMoves++; state.memLocked = true;
+        const [a, b] = state.memOpen;
+        if (state.memCards[a].pairId === state.memCards[b].pairId) {
+          state.memMatched.add(state.memCards[a].pairId);
+          state.memOpen = []; state.memLocked = false;
+          sfx.good(); renderMemory();
+          if (state.memMatched.size === 6) {
+            state.prog.memoryWins++; state.prog.stars += 5;
+            saveProg(); renderHeader(); sfx.win(); burstConfetti(36);
+            document.getElementById("memory-win").classList.remove("hidden");
+          }
+        } else {
+          setTimeout(() => { state.memOpen = []; state.memLocked = false; renderMemory(); }, 820);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 13. VIEW 6: 🌈 貼紙繪本 (STICKER ALBUM)
+    // =========================================================================
+    function renderStickerBook() {
+      document.getElementById("st-stars").textContent = state.prog.stars;
+      document.getElementById("st-learned").textContent = `${state.prog.learned.length} / ${ALL_WORDS.length}`;
+      document.getElementById("st-written").textContent = `${state.prog.writtenLetters.length} / 26`;
+      document.getElementById("parent-reset-row").classList.toggle("hidden", !state.prog.parentMode);
+
+      const album = document.getElementById("sticker-album");
+      album.innerHTML = STICKERS.map((st) => {
+        const unlocked = st.check(state.prog);
+        return `
+          <button type="button" data-unlocked="${unlocked ? "1" : "0"}" data-stname="${st.name}"
+            class="sticker-item rounded-3xl border-2 p-3.5 text-center flex flex-col items-center gap-1.5 transition ${
+              unlocked
+                ? "border-[#F6D582] bg-[#FFFDF7] shadow-[0_4px_0_#EFE0B8] cursor-pointer hover:-translate-y-1"
+                : "border-dashed border-[#E2D8C7] bg-[#FAF6EE] opacity-55 grayscale cursor-default"
+            }">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center text-3xl" style="background:${st.bg}">${st.icon}</div>
+            <div class="text-xs sm:text-sm font-black text-[#3A302A]">${st.name}</div>
+            <div class="text-[11px] font-bold text-[#8A7D70] leading-tight">${st.desc}</div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${unlocked ? "bg-[#EEFCF5] text-[#158A5A]" : "bg-[#EFE8DB] text-[#9A8C7E]"}">
+              ${unlocked ? "✨ 已獲得" : "🔒 未解鎖"}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      album.querySelectorAll(".sticker-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.unlocked === "1") {
+            sfx.win(); burstConfetti(16);
+            showToast(`🌟 恭喜獲得「${btn.dataset.stname}」貼紙！`);
+          }
+        });
+      });
+
+      const catGrid = document.getElementById("cat-progress-grid");
+      catGrid.innerHTML = CATEGORIES.map((c) => {
+        const done = c.words.filter((w) => state.prog.learned.includes(w.id)).length;
+        const pct = Math.round((done / c.words.length) * 100);
+        return `
+          <div class="rounded-2xl bg-[#FAF5EC] border border-[#EFE5D3] p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-black">
+              <span class="flex items-center gap-1.5"><span>${c.icon}</span><span>${c.nameZh} ${c.nameEn}</span></span>
+              <span class="tabular-nums text-[#7C7063]">${done} / ${c.words.length}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#EAE0CE] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${c.accent}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 14. CONTROLLER & EVENT BINDINGS
+    // =========================================================================
+    function onViewChange() {
+      stopAutoPlay();
+      stopStrokeDemo();
+      renderModeTabs();
+      if (state.mode === "book") renderBookView(false);
+      else if (state.mode === "write") renderWriteStudio(false);
+      else if (state.mode === "quiz") initQuiz();
+      else if (state.mode === "spell") initSpell();
+      else if (state.mode === "memory") initMemory();
+      else if (state.mode === "stickers") renderStickerBook();
+    }
+
+    function bindEvents() {
+      // Mascot & Header Controls
+      document.getElementById("btn-mascot").addEventListener("click", () => {
+        sfx.good(); speak("Hello! Let us read and write English together!", false);
+        showToast("🐻 Hello! 一起開心讀繪本、寫字母吧！");
+      });
+
+      document.getElementById("btn-parent").addEventListener("click", () => {
+        state.prog.parentMode = !state.prog.parentMode;
+        saveProg(); sfx.pop(); renderHeader();
+        if (state.mode === "quiz" && state.quizIdx < state.quizList.length) renderQuizStep();
+        if (state.mode === "stickers") renderStickerBook();
+        showToast(state.prog.parentMode ? "👨‍👩‍👧 家長陪伴模式（開啟搜尋與英文提示）" : "👶 純粹寶寶模式");
+      });
+
+      document.getElementById("btn-large-text").addEventListener("click", () => {
+        state.prog.largeText = !state.prog.largeText;
+        saveProg(); sfx.pop(); renderHeader();
+        showToast(state.prog.largeText ? "👀 已開啟大字護眼模式" : "已切回標準字體大小");
+      });
+
+      document.getElementById("btn-accent").addEventListener("click", () => {
+        state.prog.accent = state.prog.accent === "en-US" ? "en-GB" : "en-US";
+        saveProg(); sfx.pop(); renderHeader();
+        showToast(state.prog.accent === "en-US" ? "🇺🇸 已切換為美式發音" : "🇬🇧 已切換為英式發音");
+        speak("Hello!", false);
+      });
+
+      document.getElementById("btn-sfx").addEventListener("click", () => {
+        state.prog.sfx = !state.prog.sfx;
+        saveProg(); if (state.prog.sfx) sfx.pop(); renderHeader();
+        showToast(state.prog.sfx ? "🔔 音效已開啟" : "🔕 音效已關閉");
+      });
+
+      document.getElementById("btn-stars").addEventListener("click", () => {
+        sfx.pop(); state.mode = "stickers"; onViewChange();
+      });
+
+      // Mode Tabs
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx.pop(); state.mode = btn.dataset.mode; onViewChange();
+        });
+      });
+
+      // Book Search & Filters & Auto-Play & Print
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        stopAutoPlay();
+        state.search = e.target.value;
+        const list = getCurrentWordList();
+        if (list.length) state.selectedWordId = list[0].id;
+        renderCategoryRibbon(); renderBookView(false);
+      });
+
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        state.search = ""; state.bookFilter = "all";
+        document.getElementById("search-input").value = "";
+        renderCategoryRibbon(); renderBookView(false);
+      });
+
+      document.querySelectorAll(".book-filter").forEach((b) => {
+        b.addEventListener("click", () => {
+          stopAutoPlay(); sfx.pop();
+          state.bookFilter = b.dataset.bf;
+          const list = getCurrentWordList();
+          if (list.length) state.selectedWordId = list[0].id;
+          renderBookView(false);
+        });
+      });
+
+      document.getElementById("btn-refresh-daily").addEventListener("click", () => {
+        stopAutoPlay(); sfx.flip(); pickDailyFive();
+        state.selectedWordId = state.dailyWords[0].id;
+        renderBookView(true); showToast("✨ 已換一批今日 5 個單字！");
+      });
+
+      document.getElementById("btn-loop-word").addEventListener("click", () => startAutoPlay("word"));
+      document.getElementById("btn-loop-both").addEventListener("click", () => startAutoPlay("both"));
+      document.getElementById("btn-loop-stop").addEventListener("click", () => {
+        stopAutoPlay(true);
+        sfx.pop();
+        showToast("⏹️ 已停止輪播");
+      });
+      document.getElementById("btn-loop-toggle").addEventListener("click", () => {
+        state.autoLoop = !state.autoLoop;
+        sfx.pop();
+        renderAutoPlayUI();
+        showToast(state.autoLoop ? "🔁 已開啟循環播放（播完會自動從頭繼續）" : "▶️ 已切換為單輪播放（播完本主題停止）");
+      });
+      document.getElementById("btn-loop-slow").addEventListener("click", () => {
+        state.autoSlow = !state.autoSlow;
+        sfx.pop();
+        renderAutoPlayUI();
+        showToast(state.autoSlow ? "🐢 輪播已切換為慢速朗讀" : "🔊 輪播已切回正常語速");
+      });
+      document.getElementById("btn-print-vocab").addEventListener("click", () => printWorksheet("vocab"));
+
+      // Hero Controls
+      document.getElementById("hero-prev").addEventListener("click", () => stepHero(-1));
+      document.getElementById("hero-next").addEventListener("click", () => stepHero(1));
+      document.getElementById("hero-illust-btn").addEventListener("click", () => { stopAutoPlay(false); bounceHeroIllust(); speak(getSelectedWord().w, false); });
+      document.getElementById("hero-tap-pill").addEventListener("click", () => { stopAutoPlay(false); bounceHeroIllust(); speak(getSelectedWord().w, false); });
+      document.getElementById("btn-say-normal").addEventListener("click", () => { stopAutoPlay(false); bounceHeroIllust(); speak(getSelectedWord().w, false); });
+      document.getElementById("btn-say-slow").addEventListener("click", () => { stopAutoPlay(false); bounceHeroIllust(); speak(getSelectedWord().w, true); });
+      document.getElementById("btn-say-sentence").addEventListener("click", () => { stopAutoPlay(false); speak(getSelectedWord().s, false); });
+
+      document.getElementById("btn-hero-trace").addEventListener("click", () => {
+        sfx.pop();
+        const w = getSelectedWord();
+        state.writeMode = "word";
+        state.writeWordId = w.id;
+        state.userStrokes = [];
+        state.mode = "write";
+        onViewChange();
+        showToast(`✍️ 來練習寫「${w.w}」吧！`);
+      });
+
+      document.getElementById("btn-i-know").addEventListener("click", () => {
+        const w = getSelectedWord();
+        if (!state.prog.learned.includes(w.id)) {
+          state.prog.learned.push(w.id); state.prog.stars += 1;
+          saveProg(); sfx.good(); burstConfetti(20);
+          renderHeader(); renderBookView(false);
+          showToast(`🌟 好棒！學會「${w.w}」獲得 +1 顆星星！`);
+        } else {
+          sfx.good(); showToast(`👏 「${w.w}」複習成功，真棒！`);
+        }
+      });
+
+      // Handwriting Studio Controls
+      document.querySelectorAll(".wmode-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          sfx.pop(); state.writeMode = b.dataset.wmode;
+          if (state.writeMode === "word") state.writeWordId = state.selectedWordId;
+          renderWriteStudio(true);
+        });
+      });
+
+      document.querySelectorAll(".bsize-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          sfx.pop(); state.brushSize = Number(b.dataset.bsize); renderCrayonPalette();
+        });
+      });
+
+      document.getElementById("chk-ghost").addEventListener("change", (e) => {
+        state.showGhost = e.target.checked; redrawWriteCanvas();
+      });
+
+      document.getElementById("btn-write-demo").addEventListener("click", playStrokeDemo);
+      document.getElementById("btn-write-undo").addEventListener("click", () => {
+        if (state.userStrokes.length > 0) {
+          state.userStrokes.pop(); sfx.pop(); redrawWriteCanvas();
+        }
+      });
+      document.getElementById("btn-write-clear").addEventListener("click", () => {
+        stopStrokeDemo(); state.userStrokes = []; sfx.pop(); redrawWriteCanvas();
+      });
+
+      document.getElementById("btn-write-done").addEventListener("click", () => {
+        if (state.userStrokes.length === 0) {
+          sfx.oops();
+          showToast("✏️ 先在四線格裡寫寫看，再來領星星喔！");
+          return;
+        }
+        sfx.win(); burstConfetti(26);
+        if (state.writeMode === "word") {
+          const w = ALL_WORDS.find((x) => x.id === state.writeWordId) || ALL_WORDS[0];
+          state.prog.stars += 1;
+          saveProg(); renderHeader();
+          speak(`Great job! ${w.w}!`, false);
+          showToast(`🌟 太棒了！寫完「${w.w}」獲得 +1 ⭐！`);
+        } else {
+          const entry = ABC_DATA[state.writeLetterIdx];
+          if (!state.prog.writtenLetters.includes(entry.l)) {
+            state.prog.writtenLetters.push(entry.l);
+          }
+          state.prog.stars += 1;
+          saveProg(); renderHeader(); renderWriteStudio(false);
+          speak(`Great job! ${entry.l} is for ${entry.w}!`, false);
+          showToast(`✍️ 寫得好漂亮！完成字母 ${entry.l} (+1 ⭐)`);
+        }
+      });
+
+      function speakWriteSide() {
+        if (state.writeMode === "word") {
+          const w = ALL_WORDS.find((x) => x.id === state.writeWordId) || ALL_WORDS[0];
+          speak(w.w, false);
+        } else {
+          const entry = ABC_DATA[state.writeLetterIdx];
+          speak(`${entry.l}, ${entry.w}`, false);
+        }
+      }
+      document.getElementById("btn-write-speak-letter").addEventListener("click", speakWriteSide);
+      document.getElementById("write-side-word-card").addEventListener("click", speakWriteSide);
+
+      function stepWriteItem(delta) {
+        sfx.pop();
+        if (state.writeMode === "word") {
+          const list = getCurrentWordList();
+          const idx = list.findIndex((w) => w.id === state.writeWordId);
+          state.writeWordId = list[(idx + delta + list.length) % list.length].id;
+          renderWriteStudio(true);
+          speakWriteSide();
+        } else {
+          state.writeLetterIdx = (state.writeLetterIdx + delta + ABC_DATA.length) % ABC_DATA.length;
+          renderWriteStudio(true);
+          speak(ABC_DATA[state.writeLetterIdx].l, false);
+        }
+      }
+      document.getElementById("btn-write-prev").addEventListener("click", () => stepWriteItem(-1));
+      document.getElementById("btn-write-next").addEventListener("click", () => stepWriteItem(1));
+      document.getElementById("wtrace-prev").addEventListener("click", () => stepWriteItem(-1));
+      document.getElementById("wtrace-next").addEventListener("click", () => stepWriteItem(1));
+      document.getElementById("btn-print-abc").addEventListener("click", () => printWorksheet(state.writeMode === "word" ? "vocab" : "abc"));
+
+      // Quiz Controls
+      document.getElementById("quiz-play").addEventListener("click", () => { const t = state.quizList[state.quizIdx]; if (t) speak(t.w, false); });
+      document.getElementById("quiz-slow").addEventListener("click", () => { const t = state.quizList[state.quizIdx]; if (t) speak(t.w, true); });
+      document.getElementById("quiz-replay").addEventListener("click", () => { sfx.pop(); initQuiz(); });
+      document.getElementById("quiz-to-stickers").addEventListener("click", () => { sfx.pop(); state.mode = "stickers"; onViewChange(); });
+
+      // Spelling Controls
+      document.getElementById("spell-play").addEventListener("click", () => { if (state.spellWord) speak(state.spellWord.w, false); });
+      document.getElementById("spell-slow").addEventListener("click", () => { if (state.spellWord) speak(state.spellWord.w, true); });
+      document.getElementById("spell-hint").addEventListener("click", spellHintLetter);
+      document.getElementById("spell-skip").addEventListener("click", () => { sfx.pop(); state.spellIdx++; loadSpellWord(); });
+      document.getElementById("spell-next").addEventListener("click", () => { sfx.pop(); state.spellIdx++; loadSpellWord(); });
+      document.getElementById("spell-clear").addEventListener("click", () => {
+        if (state.spellDone) return;
+        state.spellTiles.forEach((t) => (t.used = false));
+        state.spellEntered = [];
+        document.getElementById("spell-fb").textContent = "";
+        sfx.pop(); renderSpellBoard();
+      });
+
+      // Memory Controls
+      document.getElementById("mem-restart").addEventListener("click", () => { sfx.flip(); initMemory(); });
+      document.getElementById("mem-again").addEventListener("click", () => { sfx.flip(); initMemory(); });
+
+      // Reset Progress
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        if (!confirm("確定要重置所有星星、已學會單字、手寫紀錄與貼紙進度嗎？")) return;
+        state.prog = { ...defaultProg, stars: 0 };
+        saveProg(); renderHeader(); renderStickerBook();
+        showToast("已重置所有學習進度");
+      });
+
+      // Built-in Export / Download index.html Modal (Works 100% offline inside artifact preview!)
+      const exportModal = document.getElementById("export-modal");
+      const exportTextarea = document.getElementById("export-textarea");
+      const exportStatus = document.getElementById("export-status");
+
+      function openExportModal() {
+        sfx.pop();
+        exportModal.classList.remove("hidden");
+        exportStatus.textContent = "";
+        exportTextarea.value = PRISTINE_INDEX_HTML;
+        const kb = Math.round(new Blob([PRISTINE_INDEX_HTML]).size / 1024);
+        document.getElementById("export-size").textContent = `約 ${kb} KB（完整單頁檔）`;
+      }
+      function closeExportModal() {
+        exportModal.classList.add("hidden");
+      }
+
+      document.getElementById("btn-export-html").addEventListener("click", openExportModal);
+      document.getElementById("export-close").addEventListener("click", closeExportModal);
+      exportModal.addEventListener("click", (e) => {
+        if (e.target.id === "export-modal") closeExportModal();
+      });
+
+      document.getElementById("export-download-btn").addEventListener("click", () => {
+        try {
+          const blob = new Blob([PRISTINE_INDEX_HTML], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+          sfx.good();
+          exportStatus.textContent = "⬇️ 已送出下載 index.html！若預覽視窗未彈出下載，請點右邊「一鍵複製完整程式碼」或下方框框全選複製。";
+        } catch {
+          exportStatus.textContent = "無法直接觸發下載，請點「一鍵複製完整程式碼」或點下方框框按 Ctrl+C！";
+        }
+      });
+
+      document.getElementById("export-copy-btn").addEventListener("click", async () => {
+        const lbl = document.getElementById("export-copy-label");
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(PRISTINE_INDEX_HTML);
+            ok = true;
+          }
+        } catch {}
+        if (!ok) {
+          try {
+            exportTextarea.focus();
+            exportTextarea.select();
+            ok = document.execCommand("copy");
+          } catch {}
+        }
+        if (ok) {
+          sfx.good();
+          lbl.textContent = "✅ 已複製完成！";
+          exportStatus.textContent = "✅ 完整 index.html 已複製！請到 GitHub 新增檔案命名為 index.html 後按 Ctrl+V 貼上！";
+          setTimeout(() => { lbl.textContent = "一鍵複製完整程式碼"; }, 2600);
+        } else {
+          exportTextarea.focus();
+          exportTextarea.select();
+          exportStatus.textContent = "已幫你全選下方程式碼！請直接按 Ctrl+C（Mac 按 Cmd+C）複製喔！";
+        }
+      });
+
+      exportTextarea.addEventListener("click", () => {
+        exportTextarea.select();
+        exportStatus.textContent = "已全選！按 Ctrl+C（Mac 按 Cmd+C）即可複製全部程式碼。";
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeExportModal(); return; }
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (state.mode === "book") {
+          if (e.key === "ArrowLeft") stepHero(-1);
+          if (e.key === "ArrowRight") stepHero(1);
+        } else if (state.mode === "spell" && !state.spellDone) {
+          if (e.key === "Backspace" && state.spellEntered.length > 0) {
+            const last = state.spellEntered.pop();
+            state.spellTiles[last].used = false;
+            renderSpellBoard();
+          } else if (/^[a-zA-Z]$/.test(e.key)) {
+            const ch = e.key.toLowerCase();
+            const idx = state.spellTiles.findIndex((t) => !t.used && t.ch === ch);
+            if (idx >= 0) pickSpellTile(idx);
+          }
+        }
+      });
+
+      bindCanvasPointerEvents();
+    }
+
+    // Boot
+    renderHeader();
+    renderCategoryRibbon();
+    onViewChange();
+    bindEvents();
+  </script></body></html>
